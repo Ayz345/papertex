@@ -202,11 +202,16 @@
     /* after the slide has brought the room in */
     later(750, function () { fn(room); });
   }
-  /* after the background has copied the finished pages */
-  setTimeout(function () { $$('.room').forEach(function (r) { if (PLAYS[r.dataset.r] && !r.classList.contains('on')) prep(r); }); }, 0);
-
-  /* ---- the background: a title page, then a copy of every sheet ---- */
-  (function () {
+  /* ---- the background: a title page, then a copy of every sheet ----
+     The copies are taken once the maths is typeset (js/landing-tex.js),
+     and the rooms are set back to their start only after that, so the
+     background shows the finished pages. */
+  var typeset = window.PT && PT.landingTex ? PT.landingTex.ready : Promise.resolve();
+  typeset.catch(function () {}).then(function () {
+    copyPages();
+    $$('.room').forEach(function (r) { if (PLAYS[r.dataset.r] && !r.classList.contains('on')) prep(r); });
+  });
+  function copyPages() {
     var far = $('#far');
     var tp = document.createElement('div');
     tp.className = 'sheet title-pg';
@@ -222,7 +227,7 @@
       far.appendChild(c);
     });
     var blank = document.createElement('div'); blank.className = 'sheet'; far.appendChild(blank);
-  })();
+  }
 
   /* ---- put every room, arrow and ray in its direction ---- */
   var where = { hub: { x: 0, y: 0 } };
