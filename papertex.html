@@ -13,7 +13,7 @@
      TeX Live is deployed beside the page — and Dropbox's two API hosts,
      which the page calls only after a user turns on Dropbox backup; the
      web build keeps them only when papertex-dropbox below is set. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-BTJyM//T36beMA6SX6sm1ZiI/X46wKqND3Kylbm02vs=' 'sha256-iLLwQ43GJM349ojgEIJUV6PNeNlngArQDFJ9bC3JBNA=' 'sha256-MJ5zhakDm7hm0lVafVeFb1BEOQ4+tODFM3S4D+QdsgU=' 'sha256-gBznwgsA4TAwZV5X5LOTdr5Pb4jXQ+rQXvrlf1thvOs=' 'sha256-UIRBwL6hyAquHMoKmJprK4BanuZapRSP6YD6EuYRBgs=' 'sha256-BjfGtGtv2t1HdS9KXb5wc8upklsPZvL5vk0n9720zUQ=' 'sha256-TNb6Q7QmoiKM7FMlwB0unFKyyPveH3KqQoWz8x5wPuw=' 'sha256-CoZh+jYl8McHKRJEdhGuWtNb3QxVr4ajm91zizVx52o=' 'sha256-eRyB0e9MwcV/sN/Bkhv2uITPtCubhMwZrfU9ePEG2XU=' 'sha256-gTXpx1MqBsqZrci2XKPyfaRAhleCjx+MQvyPz6Ia6r8=' 'sha256-m6ZufmdvKdyk6Jk2FHD7vFynWbDROIwnBtSY5MCstIY=' 'sha256-fVO5tz1S4ift4e9onmBBSpbuGXBHjeyvVjnHCH/V/74=' 'sha256-XlfSxbmCZgBcj14VoMgRy+6VlvjBU3PIAEh5AKktxyM=' 'sha256-PELHPcRMzs0VEst+affQ+UKmlkviwOym4W2BWkYJq5M=' 'sha256-8pKaQF1tkxeLhGaQRindJVGvU+UQKwiqACC5Q69e8aY=' 'sha256-wYDTC1URsasXAPXC5T/LqgCMnhZf+VIbKOzL0ClIhAI=' 'sha256-FWjDUirz5bCvhhCAJBYU5gyV/RfSY+6TqRgc1PGFJc8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.siglum.org https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-gmWrMuaZtWqP6bl34lkL6gOgRrKALrmo8Np1srAJYgY=' 'sha256-BTJyM//T36beMA6SX6sm1ZiI/X46wKqND3Kylbm02vs=' 'sha256-iLLwQ43GJM349ojgEIJUV6PNeNlngArQDFJ9bC3JBNA=' 'sha256-MJ5zhakDm7hm0lVafVeFb1BEOQ4+tODFM3S4D+QdsgU=' 'sha256-gBznwgsA4TAwZV5X5LOTdr5Pb4jXQ+rQXvrlf1thvOs=' 'sha256-UIRBwL6hyAquHMoKmJprK4BanuZapRSP6YD6EuYRBgs=' 'sha256-BjfGtGtv2t1HdS9KXb5wc8upklsPZvL5vk0n9720zUQ=' 'sha256-TNb6Q7QmoiKM7FMlwB0unFKyyPveH3KqQoWz8x5wPuw=' 'sha256-CoZh+jYl8McHKRJEdhGuWtNb3QxVr4ajm91zizVx52o=' 'sha256-eRyB0e9MwcV/sN/Bkhv2uITPtCubhMwZrfU9ePEG2XU=' 'sha256-gTXpx1MqBsqZrci2XKPyfaRAhleCjx+MQvyPz6Ia6r8=' 'sha256-m6ZufmdvKdyk6Jk2FHD7vFynWbDROIwnBtSY5MCstIY=' 'sha256-fVO5tz1S4ift4e9onmBBSpbuGXBHjeyvVjnHCH/V/74=' 'sha256-XlfSxbmCZgBcj14VoMgRy+6VlvjBU3PIAEh5AKktxyM=' 'sha256-PELHPcRMzs0VEst+affQ+UKmlkviwOym4W2BWkYJq5M=' 'sha256-8pKaQF1tkxeLhGaQRindJVGvU+UQKwiqACC5Q69e8aY=' 'sha256-wYDTC1URsasXAPXC5T/LqgCMnhZf+VIbKOzL0ClIhAI=' 'sha256-FWjDUirz5bCvhhCAJBYU5gyV/RfSY+6TqRgc1PGFJc8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.siglum.org https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- Where the compiler's wasm and TeX Live live, if not beside this page
      (engine/texlive/) or on the public CDN. See DEPLOY.md. -->
 <meta name="papertex-engine" content="">
@@ -2300,6 +2300,66 @@ blockquote.pt-quote {
 .pt-chgrid .minor circle { stroke: #ececec; stroke-width: .4; }
 .pt-chaxis circle, .pt-chaxis path:not(.pt-charrow) { stroke: #111; stroke-width: .6; fill: none; }
 </style>
+<style>
+/* css/arrive.css */
+/* PaperTeX — arriving in the editor from the home page (js/arrive.js).
+
+   The page is already in place, carried over from the home page; the top
+   bar comes down, the two panels come in from their sides, and what is
+   printed on the page fades in over the lines the home page sketched.
+   `translate` is used rather than `transform`, which the panels already
+   use as drawers on a phone. */
+html.arrive .stage > .paper { animation: none; transform-origin: 0 0; }
+html.arrive .top { opacity: 0; translate: 0 -12px; }
+html.arrive .pal { opacity: 0; translate: -18px 0; }
+html.arrive .side { opacity: 0; translate: 18px 0; }
+html.arrive.arrived .top, html.arrive.arrived .pal, html.arrive.arrived .side { opacity: 1; translate: none; }
+html.arrive.arrived .top { transition: opacity .4s ease .12s, translate .6s cubic-bezier(.16, 1, .3, 1) .12s; }
+html.arrive.arrived .pal { transition: opacity .4s ease .22s, translate .6s cubic-bezier(.16, 1, .3, 1) .22s; }
+html.arrive.arrived .side { transition: opacity .4s ease .3s, translate .6s cubic-bezier(.16, 1, .3, 1) .3s; }
+/* an animation, not a transition: the document is put on the page a moment
+   after the page itself, and a transition would not run for it */
+@keyframes arrive-text { from { opacity: 0; } }
+html.arrive .paper > * { animation: arrive-text .45s ease both; }
+/* a notice the editor shows at once (the storage note) comes in last */
+html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
+</style>
+<script>
+/* js/arrive.js */
+/* PaperTeX — arriving in the editor from the home page.
+
+   "Start writing" on the home page ends with the page you will write on
+   already drawn where this page puts it (js/landing.js toEditor), and
+   leaves that place in sessionStorage ('papertex.handoff'). Here the page
+   is taken from exactly there into its real place, and the top bar and
+   the two panels come in around it (css/arrive.css). Only on that one
+   move, within a few seconds of it, and never with reduced motion. */
+(function () {
+  'use strict';
+  var KEY = 'papertex.handoff', from = null;
+  try { from = JSON.parse(sessionStorage.getItem(KEY) || 'null'); sessionStorage.removeItem(KEY); } catch (e) { return; }
+  if (!from || !(Date.now() - from.t < 5000) || !(from.w > 0)) return;
+  try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+  var root = document.documentElement;
+  root.classList.add('arrive');
+  var paper = null;
+  /* the page keeps no rise-in of its own afterwards (css/app.css paper-in) */
+  function done() { if (paper) paper.style.animation = 'none'; root.classList.remove('arrive', 'arrived'); }
+  function go() {
+    paper = document.getElementById('paper');
+    var r = paper && paper.getBoundingClientRect();
+    if (!r || !r.width || !paper.animate) { done(); return; }
+    var s = from.w / r.width, dx = from.x - r.left, dy = from.y - r.top;
+    paper.animate([
+      { transform: 'translate(' + dx.toFixed(1) + 'px, ' + dy.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')' },
+      { transform: 'none' }
+    ], { duration: 700, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    requestAnimationFrame(function () { root.classList.add('arrived'); });
+    setTimeout(done, 1500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
 </head>
 <body>
 
