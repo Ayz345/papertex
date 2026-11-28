@@ -17,7 +17,7 @@
 <link rel="icon" href="desktop/papertex.png">
 <link rel="stylesheet" href="css/fonts.css?v=20261110i">
 <link rel="stylesheet" href="css/paper.css?v=20261126a">
-<link rel="stylesheet" href="css/landing.css?v=20261126a">
+<link rel="stylesheet" href="css/landing.css?v=20261128i">
 </head>
 <body>
 <a class="skip" href="app.html">Skip to the editor</a>
@@ -38,7 +38,7 @@
     <div class="lead">
       <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
       <h1>Write the<br>paper, not<br>the code <i>/</i></h1>
-      <p><b>PAPERTEX</b> is a LaTeX editor with no LaTeX in it. You edit the page. It writes the source.</p>
+      <p><b>PAPERTEX</b> is a LaTeX editor with no LaTeX in&nbsp;it. You edit the page and it writes the source.</p>
       <a class="go" id="go" href="app.html">Open the editor →</a>
     </div>
     <div class="invite">
@@ -46,49 +46,51 @@
         <path class="arc" id="arc" d="M70 40C307 40 307 400 70 400"/>
         <circle class="endfill" cx="70" cy="400" r="34"/>
         <circle class="end" cx="70" cy="400" r="34"/><circle class="enddot" cx="70" cy="400" r="4"/>
-        <g class="handle" id="handle" tabindex="0" role="button" aria-label="Explore the page" transform="translate(70 40)">
+        <g class="handle" id="handle" tabindex="0" role="button" aria-label="See what it does: open the map" transform="translate(70 40)">
           <circle class="hit" r="52"/><circle class="teeth" r="44"/><circle class="ring" r="34"/><circle class="glow" r="11"/><circle class="core" r="4"/>
         </g>
       </svg>
     </div>
-    <p class="say" aria-hidden="true">drag to explore<br>the page_</p>
+    <p class="say" aria-hidden="true">drag to see<br>what it does_</p>
   </section>
 
   <!-- ============================================== the map and its five ways -->
   <div class="world" id="world">
 
-    <section class="room hub" data-r="hub" aria-label="Where to go">
+    <section class="room hub" data-r="hub" aria-label="The map">
+      <div class="props" id="props" aria-hidden="true"></div>
       <svg class="rays" id="rays" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
       <div class="hub__mid">
-        <h2>Let’s have<br>a look <i>/</i></h2>
-        <p>Four ways show what it does. The fifth takes you to the page.</p>
+        <p class="hub__idx" aria-hidden="true">THE MAP · 5 WAYS</p>
+        <h2>Pick a<br>direction <i>/</i></h2>
+        <p>Four of them play a short demo. The fifth opens the editor.</p>
       </div>
-      <button class="dir" type="button" data-to="eq" data-a="72"><svg class="node" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="n-teeth" r="30"/><circle class="n-fill" r="22"/><circle class="n-ring" r="22"/><path class="n-chev" d="M-5 -8L5 0L-5 8"/></svg><span><small>072°</small>Equations</span></button>
-      <button class="dir" type="button" data-to="ch" data-a="144"><svg class="node" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="n-teeth" r="30"/><circle class="n-fill" r="22"/><circle class="n-ring" r="22"/><path class="n-chev" d="M-5 -8L5 0L-5 8"/></svg><span><small>144°</small>Charts</span></button>
-      <button class="dir" type="button" data-to="da" data-a="216"><svg class="node" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="n-teeth" r="30"/><circle class="n-fill" r="22"/><circle class="n-ring" r="22"/><path class="n-chev" d="M-5 -8L5 0L-5 8"/></svg><span><small>216°</small>Data</span></button>
-      <button class="dir" type="button" data-to="pdf" data-a="288"><svg class="node" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="n-teeth" r="30"/><circle class="n-fill" r="22"/><circle class="n-ring" r="22"/><path class="n-chev" d="M-5 -8L5 0L-5 8"/></svg><span><small>288°</small>The PDF</span></button>
-      <a class="dir dir--go" href="app.html" data-to="go" data-a="0"><svg class="node" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="n-teeth" r="30"/><circle class="n-fill" r="22"/><circle class="n-ring" r="22"/><path class="n-chev" d="M-5 -8L5 0L-5 8"/></svg><span><small>000°</small>Start writing</span></a>
+      <button class="dir" type="button" data-to="eq" data-a="72"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>072°</small>Equations</span></button>
+      <button class="dir" type="button" data-to="ch" data-a="144"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>144°</small>Charts</span></button>
+      <button class="dir" type="button" data-to="da" data-a="216"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>216°</small>Data</span></button>
+      <button class="dir" type="button" data-to="pdf" data-a="288"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>288°</small>The PDF</span></button>
+      <a class="dir dir--go" href="app.html" data-to="go" data-a="0"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>000°</small>Start writing</span></a>
     </section>
 
     <section class="room" data-r="eq" data-a="72" aria-label="Equations">
       <div class="lead c-tr">
         <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
         <h2>Type its name <i>/</i></h2>
-        <p><b>INT, SUM, SQRT.</b> Type the word and the symbol appears, with its slots waiting.</p>
+        <p><b>INT, SUM, SQRT.</b> Type the word and the symbol appears, with boxes to fill.</p>
         <ul class="facts">
-          <li><kbd>alpha</kbd> becomes α, <kbd>x1</kbd> becomes x₁, <kbd>-&gt;</kbd> becomes →</li>
+          <li><kbd>alpha</kbd> for α, <kbd>x1</kbd> for x₁, <kbd>-&gt;</kbd> for →</li>
           <li><kbd>Tab</kbd> or <kbd>Enter</kbd> moves to the next box</li>
-          <li>Equations number themselves, references follow</li>
+          <li>Equations number themselves, references to them follow</li>
         </ul>
       </div>
-      <article class="sheet" aria-label="A page with an equation">
+      <article class="sheet" aria-label="A page with an integral and a matrix">
         <h3>1&emsp;Introduction</h3>
         <!-- the maths is LaTeX, typeset by the editor's engine (js/landing-tex.js) -->
-        <p>For a quantity <span data-tex="x">x</span> with mean <span data-tex="\langle x\rangle">⟨x⟩</span>, the spread is <span data-tex="\sigma^2 = \langle x^2\rangle - \langle x\rangle^2" aria-label="sigma squared equals the mean of x squared minus the mean of x, squared">σ² = ⟨x²⟩ − ⟨x⟩²</span>. The integral of a Gaussian over the whole real line has a closed form,</p>
+        <p>For a quantity <span data-tex="x">x</span> with mean <span data-tex="\langle x\rangle">⟨x⟩</span>, the variance is <span data-tex="\sigma^2 = \langle x^2\rangle - \langle x\rangle^2" aria-label="sigma squared equals the mean of x squared minus the mean of x, squared">σ² = ⟨x²⟩ − ⟨x⟩²</span>. The integral of a Gaussian over the whole real line has a closed form,</p>
         <div class="eqn"><span data-tex="\int_{-\infty}^{\infty} e^{-x^{2}}\,dx = \sqrt{\pi}" data-display data-build="4:2 5:*" aria-label="the integral from minus infinity to infinity of e to the minus x squared, d x, equals the square root of pi">∫ e^(−x²) dx = √π</span><span class="no">(1)</span></div>
-        <p>which we prove in Section&nbsp;2. For two quantities the spreads form a matrix,</p>
+        <p>which we prove in Section&nbsp;2. For two quantities the variances and the covariance form a matrix,</p>
         <div class="eqn" data-k="6"><span data-tex="\Sigma = \begin{pmatrix} \sigma_x^2 &amp; \rho\sigma_x\sigma_y \\ \rho\sigma_x\sigma_y &amp; \sigma_y^2 \end{pmatrix}" data-display aria-label="capital sigma equals the two by two matrix: sigma x squared, rho sigma x sigma y; rho sigma x sigma y, sigma y squared">Σ = (σx², ρσxσy; ρσxσy, σy²)</span><span class="no">(2)</span></div>
-        <button class="hot" type="button" style="left:80%;top:47%" aria-expanded="false" aria-label="Show the LaTeX for this equation"></button>
+        <button class="hot" type="button" style="left:80%;top:47%" aria-expanded="false" aria-label="Show the LaTeX for the integral"></button>
         <pre class="code" style="left:8%;top:76%"><b>\begin</b>{equation}
   <b>\int</b>_{-<b>\infty</b>}^{<b>\infty</b>} e^{-x^{2}}\,dx = <b>\sqrt</b>{<b>\pi</b>}
   <b>\label</b>{eq:gauss}
@@ -100,18 +102,18 @@
 <b>\end</b>{pmatrix}</pre>
         <div class="typed" aria-hidden="true"><span class="typed__label">you type</span><span class="typed__keys"></span></div>
       </article>
-      <button class="back" type="button"><svg class="node" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="n-teeth" r="30"/><circle class="n-fill" r="22"/><circle class="n-ring" r="22"/><path class="n-chev" d="M-5 -8L5 0L-5 8"/></svg><span>back_</span></button>
+      <button class="back" type="button"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span>back_</span></button>
     </section>
 
     <section class="room room--flip" data-r="ch" data-a="144" aria-label="Charts">
       <div class="lead c-bl">
         <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
         <h2>Type a function <i>/</i></h2>
-        <p><b>IT DRAWS ITSELF.</b> On the page, and again in the PDF as real pgfplots.</p>
+        <p><b>PLOTTED TWICE.</b> First on the page, then in the PDF by pgfplots.</p>
         <ul class="facts">
           <li>Write it the way you would on paper: <kbd>sin 2x</kbd>, <kbd>e^(-x/4)</kbd></li>
           <li>Pie, histogram, polar, bars, 3D surface, log axes</li>
-          <li>Written out as pgfplots and TikZ, so the PDF matches</li>
+          <li>Written out as pgfplots and TikZ, so the PDF matches the page</li>
         </ul>
       </div>
       <article class="sheet sheet--chart" aria-label="A page with a plotted function and three smaller charts">
@@ -128,10 +130,11 @@
           <figure data-k="4"><svg viewBox="0 0 100 80" aria-hidden="true"><path class="ax" d="M6 4V72H96"/><rect class="bar" x="12" y="52" width="12" height="20"/><rect class="bar" x="27" y="30" width="12" height="42"/><rect class="bar" x="42" y="12" width="12" height="60"/><rect class="bar" x="57" y="26" width="12" height="46"/><rect class="bar" x="72" y="48" width="12" height="24"/></svg><figcaption>Figure 3: a histogram</figcaption></figure>
           <figure data-k="5"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="grid" r="36"/><circle class="grid" r="18"/><path class="cv rose" id="rose" d=""/></svg><figcaption>Figure 4: <span data-tex="r = \cos 3\theta" aria-label="r equals cosine 3 theta">r = cos 3θ</span></figcaption></figure>
         </div>
-        <button class="hot" type="button" style="left:90%;top:20%" aria-expanded="false" aria-label="Show the LaTeX for this plot"></button>
+        <button class="hot" type="button" style="left:90%;top:20%" aria-expanded="false" aria-label="Show the LaTeX for the damped wave"></button>
         <pre class="code" style="left:12%;top:75%"><b>\begin</b>{axis}[axis lines=middle, domain=0:12]
   <b>\addplot</b>[thick] {sin(deg(2*x))*exp(-x/4)};
   <b>\addplot</b>[dashed] {exp(-x/4)};
+  <b>\addplot</b>[dashed] {-exp(-x/4)};
 <b>\end</b>{axis}</pre>
         <button class="hot" type="button" style="left:90%;top:72%" aria-expanded="false" aria-label="Show the LaTeX for the polar plot"></button>
         <pre class="code" style="left:24%;top:40%"><b>\begin</b>{polaraxis}
@@ -139,49 +142,49 @@
 <b>\end</b>{polaraxis}</pre>
         <div class="typed" aria-hidden="true"><span class="typed__label">you type</span><span class="typed__keys"></span></div>
       </article>
-      <button class="back" type="button"><svg class="node" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="n-teeth" r="30"/><circle class="n-fill" r="22"/><circle class="n-ring" r="22"/><path class="n-chev" d="M-5 -8L5 0L-5 8"/></svg><span>back_</span></button>
+      <button class="back" type="button"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span>back_</span></button>
     </section>
 
     <section class="room room--flip" data-r="da" data-a="216" aria-label="Data">
       <div class="lead c-tl">
         <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
         <h2>Paste your data <i>/</i></h2>
-        <p><b>FROM EXCEL OR SHEETS.</b> One click charts the table and fits a model.</p>
+        <p><b>FROM EXCEL OR SHEETS.</b> Chart the table, then fit a model to it.</p>
         <ul class="facts">
           <li>Paste cells into a table, or import a CSV</li>
-          <li>Line, scatter or bar chart, and it follows the table</li>
+          <li>Line, scatter or bar. Edit the table and the chart redraws.</li>
           <li>Tune the model and watch the error change</li>
         </ul>
       </div>
       <article class="sheet" aria-label="A page with a table, a chart and a fitted curve">
-        <h3>2&emsp;Measurements</h3>
+        <h3>3&emsp;Measurements</h3>
         <p>Water cooling in a room at 20&nbsp;°C, read every two minutes.</p>
         <div class="two">
           <table class="t"><thead><tr><th><span data-tex="t">t</span> (min)</th><th><span data-tex="T">T</span> (°C)</th></tr></thead><tbody><tr data-k="1"><td>0</td><td>80</td></tr><tr data-k="1"><td>2</td><td>67</td></tr><tr data-k="1"><td>4</td><td>57</td></tr><tr data-k="1"><td>6</td><td>48</td></tr><tr data-k="1"><td>8</td><td>43</td></tr><tr data-k="1"><td>10</td><td>37</td></tr></tbody></table>
           <svg class="fitplot" viewBox="0 0 300 190" role="img" aria-label="The measured points and the fitted cooling curve"><path class="grid" d="M24 50H292M24 100H292M24 150H292"/><path class="ax" d="M24 8V172H292"/><path class="cv fit" id="fit" d=""/><g id="pts"></g></svg>
         </div>
         <p class="cap">Table 1 and Figure 5: cooling of water, with the fitted model.</p>
-        <div class="fitline" data-k="3"><span data-tex="T = 20 + 60e^{-t/\tau}" aria-label="T equals 20 plus 60 e to the minus t over tau">T = 20 + 60e^(−t/τ)</span><span><span data-tex="\tau =" aria-label="tau equals">τ =</span> <b class="n-tau">11</b> min</span><span>error <b class="n-rms">5.2</b> °C</span></div>
+        <div class="fitline" data-k="3"><span data-tex="T = 20 + 60e^{-t/\tau}" aria-label="T equals 20 plus 60 e to the minus t over tau">T = 20 + 60e^(−t/τ)</span><span><span data-tex="\tau =" aria-label="tau equals">τ =</span> <b class="n-tau">8</b> min</span><span>error <b class="n-rms">0.5</b> °C</span></div>
         <button class="hot" type="button" style="left:92%;top:40%" aria-expanded="false" aria-label="Show the LaTeX for the fitted curve"></button>
         <pre class="code" style="left:16%;top:81%"><b>\addplot</b>[only marks] <b>table</b> {cooling.dat};
-<b>\addplot</b>[domain=0:10] {20 + 60*exp(-x/11)};</pre>
+<b>\addplot</b>[domain=0:10] {20 + 60*exp(-x/8)};</pre>
         <button class="hot" type="button" style="left:44%;top:34%" aria-expanded="false" aria-label="Show the LaTeX for the table"></button>
         <pre class="code" style="left:8%;top:44%"><b>\begin</b>{tabular}{rr} <b>\toprule</b>
   $t$ (min) &amp; $T$ (°C) <b>\\</b> <b>\midrule</b>
   0 &amp; 80 <b>\\</b>  2 &amp; 67 <b>\\</b>  4 &amp; 57 <b>\\</b> …
 <b>\end</b>{tabular}</pre>
       </article>
-      <button class="back" type="button"><svg class="node" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="n-teeth" r="30"/><circle class="n-fill" r="22"/><circle class="n-ring" r="22"/><path class="n-chev" d="M-5 -8L5 0L-5 8"/></svg><span>back_</span></button>
+      <button class="back" type="button"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span>back_</span></button>
     </section>
 
     <section class="room" data-r="pdf" data-a="288" aria-label="The PDF">
       <div class="lead c-br">
         <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
-        <h2>Get the real PDF <i>/</i></h2>
+        <h2>Make the PDF <i>/</i></h2>
         <p><b>REAL TEX LIVE.</b> It runs in your browser, so nothing is uploaded. Take the .tex to Overleaf, or bring a project back.</p>
         <ul class="facts">
           <li>TeX Live 2025, compiled to WebAssembly</li>
-          <li>Download the .tex, or the PDF, any time</li>
+          <li>Download the .tex or the PDF at any time</li>
           <li>Open a .tex file or a whole Overleaf project</li>
         </ul>
       </div>
@@ -197,12 +200,22 @@
         <pre class="code" style="left:30%;top:13%">Running <b>pdflatex</b>, here in your browser…
 Output written on <b>main.pdf</b> (2 pages).</pre>
       </article>
-      <button class="back" type="button"><svg class="node" viewBox="-40 -40 80 80" aria-hidden="true"><circle class="n-teeth" r="30"/><circle class="n-fill" r="22"/><circle class="n-ring" r="22"/><path class="n-chev" d="M-5 -8L5 0L-5 8"/></svg><span>back_</span></button>
+      <button class="back" type="button"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span>back_</span></button>
     </section>
   </div>
 
+  <!-- the moving pieces between places (js/landing.js): the opening's ball
+       on its way to the map, and the arrowhead that flies from the way you
+       took and lands as the bracket of the place you reach -->
+  <div class="comet" id="comet" aria-hidden="true"></div>
+  <div class="darts" id="darts" aria-hidden="true"></div>
+  <!-- the page you will write on, on its way into the editor (js/landing.js toEditor) -->
+  <div class="handoff" id="handoff" aria-hidden="true"></div>
+
   <p class="legal">Made by Ayaz Büyükterzi · <a href="about.html#licence">MIT licence</a> · <a href="about.html">About and privacy</a> · <a href="https://github.com/Ayz345/papertex" rel="noopener">Source</a> · <a href="https://github.com/Ayz345/papertex/issues/new/choose" rel="noopener">Feedback</a></p>
   <nav class="pager" id="pager" aria-label="Places"></nav>
+  <!-- sound on or off (js/sound.js); shown by the script where sound works -->
+  <button class="snd" id="snd" type="button" aria-pressed="true" hidden><span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Sound</b></button>
 </main>
 
 <script src="js/symbols.js?v=20261126a"></script>
@@ -212,6 +225,7 @@ Output written on <b>main.pdf</b> (2 pages).</pre>
 <script src="js/store.js?v=20261110i"></script>
 <script src="js/templates.js?v=20261110i"></script>
 <script src="js/home.js?v=20261110i"></script>
-<script src="js/landing.js?v=20261126a"></script>
+<script src="js/sound.js?v=20261128e"></script>
+<script src="js/landing.js?v=20261128k"></script>
 </body>
 </html>

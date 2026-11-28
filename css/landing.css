@@ -132,14 +132,9 @@ a { color: inherit; }
 /* ---- the map ---- */
 /* the map leans a little towards the arrow under the pointer */
 .hub, .hub.on { transform: translate3d(calc(var(--px) * -100vw), calc(var(--py) * -100vh), 0); transition: opacity .6s ease, transform .7s var(--ease); }
-/* coming in from the opening the map takes its time: the compass grows in
-   slowly, then the five ways arrive one after another, outward */
-.stage[data-v="open"] .hub { opacity: 0; transform: scale(.84); }
-.stage[data-from="open"] .hub.on { transition: opacity 1.5s ease .25s, transform 1.9s var(--ease) .25s; }
-.stage[data-from="open"] .hub.on .dir { animation: arrive 1s var(--ease) backwards; animation-delay: calc(1s + var(--n, 0) * .16s); }
-.stage[data-from="open"] .hub.on .rays line { animation: rayin .8s ease backwards; animation-delay: 1s; }
-@keyframes arrive { from { opacity: 0; transform: translate(calc(var(--x) * -34px), calc(var(--y) * -34px)) scale(.7); } }
-@keyframes rayin { from { opacity: 0; } }
+/* how the map arrives out of the opening is further down ("the map,
+   built round the ball") */
+.stage[data-v="open"] .hub { opacity: 0; }
 /* the compass: a ring round the words with a slow toothed rim, and a dotted
    ray out to each way. A ray under the pointer runs outward. */
 .rays { position: absolute; left: 50%; top: 50%; width: 76vmin; height: 76vmin; transform: translate(-50%, -50%); overflow: visible; }
@@ -153,44 +148,87 @@ a { color: inherit; }
 .hub h2 { font-size: clamp(30px, 6.6vmin, 78px); margin-bottom: 14px; }
 .hub__mid p { margin: 0 auto; max-width: 30vmin; font-size: clamp(12px, 1.75vmin, 16px); color: var(--dim); }
 
-/* a way: a node at the end of its ray — a toothed rim, a broken yellow ring
-   and a chevron pointing outward — with its bearing and its name beyond it.
-   Under the pointer the node fills with yellow and the chevron goes dark. */
-.dir { position: absolute; left: calc(50% + var(--x) * 34.6vmin); top: calc(50% + var(--y) * 34.6vmin); width: 84px; height: 84px; margin: -42px 0 0 -42px; border: 0; padding: 0; background: none; color: var(--white); cursor: pointer; font: 700 clamp(14px, 2vmin, 19px)/1.1 var(--head); letter-spacing: -.02em; text-decoration: none; }
-/* --near (0 to 1) is how close the pointer is; --mx/--my pull the node towards it */
+/* a way: a small disc on the orbit, built like the big one in the middle.
+   From the middle out: the grey disc with a picture of where the way
+   goes (js/landing.js GLYPH), a thin ring, a yellow arc bent round its
+   outer side, a few ticks on its inner side, a slow dotted orbit, and the
+   head (the bracket on its point) out past the arc. The arc, the ticks
+   and the head are turned to the way's bearing (--rot); the disc and its
+   picture stay upright. Near the pointer it swells; under it the arc
+   closes round, the head steps out with an echo running behind it, the
+   disc grows and the picture plays. Pressed, it draws back; fired, its
+   head leaves (js/landing.js dart) and a new one slides in. */
+.dir { position: absolute; left: calc(50% + var(--x) * 34.6vmin); top: calc(50% + var(--y) * 34.6vmin); width: 12.5vmin; height: 12.5vmin; margin: -6.25vmin 0 0 -6.25vmin; border: 0; padding: 0; background: none; color: var(--white); cursor: pointer; font: 700 clamp(14px, 2vmin, 19px)/1.1 var(--head); letter-spacing: -.02em; text-decoration: none; }
+/* --near (0 to 1) is how close the pointer is; --mx/--my pull the disc towards it */
 .dir { --near: 0; --mx: 0px; --my: 0px; transition: opacity .3s; }
-.node { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; overflow: visible; transform: translate(var(--mx, 0px), var(--my, 0px)) rotate(var(--rot)) scale(calc(1 + var(--near, 0) * .32)); transition: transform .28s var(--ease); }
-.n-teeth { opacity: calc(.45 + var(--near, 0) * .55); }
-.n-pulse { fill: none; stroke: var(--spot); stroke-width: 2; opacity: 0; transform-origin: 0 0; }
+.node { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; transform: translate(var(--mx, 0px), var(--my, 0px)) scale(calc(1 + var(--near, 0) * .12)); transition: transform .3s var(--ease); }
+.n-rot { transform: rotate(var(--rot)); transition: transform .3s var(--ease); }
+.n-orbit { fill: none; stroke: color-mix(in oklab, var(--white) 34%, transparent); stroke-width: 1.4; stroke-dasharray: 1 6; stroke-linecap: round; animation: spin 50s linear infinite reverse; }
+.n-ticks { fill: none; stroke: color-mix(in oklab, var(--white) 32%, transparent); stroke-width: 1.5; }
+.n-ring { fill: none; stroke: color-mix(in oklab, var(--white) 26%, transparent); stroke-width: 1; }
+.n-disc { fill: rgba(40, 40, 40, .94); transform-box: fill-box; transform-origin: center; transition: transform .45s var(--ease); }
+.n-arc { fill: none; stroke: var(--spot); stroke-width: 5; stroke-dasharray: 0 .2 .6 1; transition: stroke-dasharray .55s var(--ease); }
+.n-head { fill: none; stroke: var(--spot); stroke-width: 6; stroke-linejoin: miter; stroke-miterlimit: 4; transition: transform .35s var(--ease), opacity .2s; }
+.n-echo { fill: none; stroke: var(--spot); stroke-width: 2.5; stroke-linejoin: miter; opacity: 0; }
+.dir:hover .n-arc, .dir:focus-visible .n-arc, .back:hover .n-arc, .back:focus-visible .n-arc, .dir.aim .n-arc { stroke-dasharray: 0 0 1 1; }
+.dir:hover .n-head, .dir:focus-visible .n-head, .back:hover .n-head, .back:focus-visible .n-head, .dir.aim .n-head { transform: translateX(5px); }
+.dir:hover .n-echo, .dir:focus-visible .n-echo, .back:hover .n-echo, .back:focus-visible .n-echo, .dir.aim .n-echo { animation: echo .9s var(--ease) infinite; }
+.dir:hover .n-disc, .dir:focus-visible .n-disc, .back:hover .n-disc, .back:focus-visible .n-disc, .dir.aim .n-disc { transform: scale(1.07); }
+.dir:hover .n-orbit, .dir.aim .n-orbit, .back:hover .n-orbit { animation-duration: 9s; }
+@keyframes echo { from { opacity: 0; transform: translateX(-16px); } 40% { opacity: .8; } to { opacity: 0; transform: translateX(4px); } }
+/* the pictures, upright in the disc, in the paper's colours */
+.n-glyph { pointer-events: none; }
+.g-int { font: 38px var(--serif); fill: var(--paper); }
+.g-slot { fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-dasharray: 3 2.4; }
+.g-ax { fill: none; stroke: color-mix(in oklab, var(--paper) 45%, transparent); stroke-width: 1.6; }
+.g-line { fill: none; stroke: var(--spot); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; }
+.g-pt { fill: var(--paper); transform-box: fill-box; transform-origin: center; }
+.g-page { fill: var(--paper); }
+.g-fold { fill: var(--spot); }
+.g-lines { fill: none; stroke: var(--paper-ink); stroke-width: 2.6; stroke-dasharray: 1 1; }
+.g-caret { fill: var(--ink); animation: blink 1s steps(2, start) infinite; }
+.g-ring { fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-dasharray: 3 3; transform-origin: 0 0; }
+.g-core { fill: var(--spot); }
+.g-arc { fill: none; stroke: var(--spot); stroke-width: 3.5; }
+/* ... and what they do under the pointer: the slot fills, the curve
+   draws, the points land, the page prints, the map turns */
+.dir:hover .g-slot, .dir:focus-visible .g-slot, .dir.aim .g-slot { fill: var(--spot); stroke: var(--spot); animation: fillin .5s ease; }
+.dir:hover .g-line, .dir:focus-visible .g-line, .dir.aim .g-line { animation: redraw 1s var(--ease); }
+.dir:hover .g-pt, .dir:focus-visible .g-pt, .dir.aim .g-pt { animation: ptin .5s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+.g-pt:nth-of-type(2) { animation-delay: .08s !important; } .g-pt:nth-of-type(3) { animation-delay: .16s !important; } .g-pt:nth-of-type(4) { animation-delay: .24s !important; }
+.dir:hover .g-lines, .dir:focus-visible .g-lines, .dir.aim .g-lines { animation: redraw .9s var(--ease); }
+.dir:hover .g-page, .dir.aim .g-page { animation: pagein .6s var(--ease); }
+@keyframes pagein { from { transform: translateY(-7px); opacity: .3; } }
+.back:hover .g-ring, .back:focus-visible .g-ring { animation: spin 3s linear infinite; }
+@keyframes redraw { from { stroke-dasharray: 0 1; } }
+@keyframes ptin { from { opacity: 0; transform: translateY(-8px) scale(.3); } }
 /* aiming at one way: the others step back, its notch on the compass grows */
 .hub.aiming .dir:not(.aim) { opacity: .35; }
 .rays .notch { transition: stroke-width .25s var(--ease); }
 .rays .notch.lit { stroke-width: 9; }
 .rays line.lit { stroke-width: 2.4; }
-/* pressed: the node sinks and its ring thickens */
-.dir:active .node, .back:active .node { transform: translate(var(--mx, 0px), var(--my, 0px)) rotate(var(--rot)) scale(.86); transition-duration: .08s; }
-.dir:active .n-ring, .back:active .n-ring { stroke-width: 5; }
-/* fired: a ring bursts out of the node and the chevron shoots along the ray */
-.fired .n-pulse { animation: burst .55s var(--ease); }
-.fired .n-chev { animation: shoot .45s var(--ease); }
-@keyframes burst { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(3.4); } }
-@keyframes shoot { to { transform: translateX(46px); opacity: 0; } }
+/* pressed: the disc sinks and its head draws back, like a bow */
+.dir:active .node, .back:active .node { transform: translate(var(--mx, 0px), var(--my, 0px)) scale(.94); transition-duration: .1s; }
+.dir:active .n-rot, .back:active .n-rot { transform: rotate(var(--rot)) translateX(-7px); transition-duration: .1s; }
+/* fired: the head has gone; a new one slides out from behind the arc */
+.fired .n-head { animation: reload .7s var(--ease); }
+.docking .n-head { opacity: 0; }
+@keyframes reload { 0%, 45% { opacity: 0; transform: translateX(-20px); } }
 .hub__mid h2, .hub__mid p { transition: opacity .18s; }
 .hub__mid.swap h2, .hub__mid.swap p { opacity: 0; }
-.n-teeth { fill: none; stroke: var(--white); stroke-width: 4; stroke-dasharray: 1.2 9.27; transform-origin: 0 0; animation: spin 36s linear infinite reverse; }
-.n-ring { fill: none; stroke: var(--spot); stroke-width: 2; stroke-dasharray: 100 38.2; transform-origin: 0 0; animation: spin 12s linear infinite; }
-.n-fill { fill: var(--spot); transform: scale(0); transition: transform .45s var(--ease); }
-.n-chev { fill: none; stroke: var(--spot); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s, transform .35s var(--ease); }
-.dir:hover .n-fill, .dir:focus-visible .n-fill, .back:hover .n-fill, .back:focus-visible .n-fill { transform: scale(1); }
-.dir:hover .n-chev, .dir:focus-visible .n-chev, .back:hover .n-chev, .back:focus-visible .n-chev { stroke: var(--ink); transform: translateX(3px); }
-.dir:hover .n-ring, .back:hover .n-ring { animation-duration: 3s; }
-.dir span { position: absolute; left: calc(50% + var(--x) * 9.5vmin); top: calc(50% + var(--y) * 7vmin); transform: translate(calc(-50% + var(--mx, 0px) * .5), calc(-50% + var(--my, 0px) * .5)); white-space: nowrap; transition: color .2s, transform .35s var(--ease); }
+.dir span { position: absolute; left: calc(50% + var(--x) * 12.5vmin); top: calc(50% + var(--y) * 10.5vmin); transform: translate(calc(-50% + var(--mx, 0px) * .5), calc(-50% + var(--my, 0px) * .5)); white-space: nowrap; transition: color .2s, transform .35s var(--ease); }
 .dir span small, .back span small { display: block; font: 500 10px var(--mono); letter-spacing: .12em; color: var(--dim); margin-bottom: 3px; }
 .dir:hover span, .dir:focus-visible span { color: var(--spot); transform: translate(calc(-50% + var(--mx, 0px) * .5 + var(--x) * 8px), calc(-50% + var(--my, 0px) * .5 + var(--y) * 8px)); }
-/* the fifth way is the point of the page: its node is already full */
-.dir--go .n-fill { transform: scale(1); }
-.dir--go .n-chev { stroke: var(--ink); }
-.dir--go span { left: calc(50% + 14vmin); background: var(--spot); color: var(--ink); padding: 9px 14px; }
+/* the fifth way is the point of the page: a yellow disc with a line being
+   written in it, a white arc, and its echo always running */
+.dir--go .n-disc { fill: var(--spot); }
+.dir--go .n-ring { stroke: color-mix(in oklab, var(--spot) 60%, transparent); }
+.dir--go .n-arc { stroke: var(--white); }
+.dir--go .g-lines { stroke: var(--ink); }
+.dir--go .n-echo { animation: echo 1.8s var(--ease) infinite; }
+.dir--go span { left: calc(50% + 17.5vmin); background: var(--spot); color: var(--ink); padding: 9px 14px; }
+/* the bottom way keeps its name beside it, clear of the line along the foot */
+@media (min-width: 821px) { .dir[data-to="pdf"] span { left: calc(50% + 12.5vmin); top: 50%; } }
 .dir--go span small { color: color-mix(in oklab, var(--ink) 70%, var(--spot)); }
 .dir--go:hover span, .dir--go:focus-visible span { color: var(--ink); }
 
@@ -215,9 +253,9 @@ a { color: inherit; }
 .c-tl .brk { left: calc(22% - 9px); top: -57px; border-width: 9px 0 0 9px; }
 .c-br .slab { left: 52%; width: 130px; }
 .c-br .brk { left: calc(52% + 21px); top: auto; bottom: -35px; border-width: 0 9px 9px 0; }
-.back { position: absolute; left: calc(50% - var(--x) * 43vw); top: calc(50% - var(--y) * 42vh); width: 76px; height: 76px; margin: -38px 0 0 -38px; border: 0; padding: 0; background: none; color: var(--white); cursor: pointer; font: 700 13px var(--head); }
-.back .node { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
-.back span { position: absolute; left: 50%; top: calc(50% + 36px); transform: translateX(-50%); white-space: nowrap; }
+/* opposite the way you came in; held off the footer line when that is low down */
+.back { position: absolute; left: calc(50% - var(--x) * 43vw); top: clamp(12vh, calc(50% - var(--y) * 42vh), 78vh); width: 10vmin; height: 10vmin; margin: -5vmin 0 0 -5vmin; border: 0; padding: 0; background: none; color: var(--white); cursor: pointer; font: 700 13px var(--head); }
+.back span { position: absolute; left: 50%; top: calc(50% + 6.6vmin); transform: translateX(-50%); white-space: nowrap; }
 
 /* ------------------------------------------------------------ the sheet */
 .sheet { position: relative; height: min(62vh, 520px); background: var(--paper); color: var(--paper-ink); font: clamp(13px, 1.2vw, 16.5px)/1.5 var(--serif); padding: clamp(18px, 4vh, 42px) clamp(18px, 3.2vw, 46px);
@@ -323,7 +361,7 @@ table.t tbody tr:last-child td { border-bottom: 1.5px solid; }
 .facts li { position: relative; padding: 8px 0 8px 20px; border-top: 1px solid rgba(243, 239, 230, .1); }
 .facts li:last-child { border-bottom: 1px solid rgba(243, 239, 230, .1); }
 .facts li::before { content: ""; position: absolute; left: 0; top: 16px; width: 9px; height: 2px; background: var(--spot); }
-.facts kbd { font: 12px var(--mono); color: var(--spot); }
+.facts kbd { font: 12px var(--mono); color: var(--spot); white-space: nowrap; }
 .room .facts li { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s var(--ease); }
 .room:not(.on) .facts li { opacity: 0; transform: translateX(-10px); }
 .room.on .facts li:nth-child(1) { transition-delay: .55s; }
@@ -411,8 +449,9 @@ table.t tbody tr:last-child td { border-bottom: 1.5px solid; }
 @media (max-width: 820px) {
   .rays { width: 92vmin; height: 92vmin; }
   .dir { left: calc(50% + var(--x) * 39vmin); top: calc(50% + var(--y) * 39vmin); }
-  .node { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
-  .dir span { left: calc(50% + var(--x) * 6vmin); top: calc(50% + var(--y) * 6vmin + 34px); font-size: 13px; }
+  .dir { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .back { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .dir span { left: calc(50% + var(--x) * 6vmin); top: calc(50% + var(--y) * 6vmin + 42px); font-size: 13px; }
   .dir span small { display: none; }
   .dir[data-to="eq"] span, .dir[data-to="ch"] span { top: calc(50% - 36px); }
   .dir--go { left: calc(50% + 31vmin); }
@@ -420,3 +459,231 @@ table.t tbody tr:last-child td { border-bottom: 1.5px solid; }
   .hub h2 { font-size: 26px; }
   .hub__mid p { max-width: 42vmin; font-size: 11.5px; }
 }
+
+/* ======================================== the map, built round the ball */
+/* The compass is drawn by js/landing.js in the SVG's own units (centre
+   0 0). A group turns about the centre with transform-origin 0 0: the
+   reference box of an SVG element starts at the viewBox's origin. */
+.rays .c-disc { fill: rgba(40, 40, 40, .78); transform-box: fill-box; transform-origin: center; }
+.rays .c-orbit { fill: none; stroke: color-mix(in oklab, var(--white) 34%, transparent); stroke-width: 1.4; stroke-dasharray: 1 7; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: spin 140s linear infinite reverse; }
+.rays .c-scale { transform-origin: 0 0; }
+.rays .c-scale path { stroke: color-mix(in oklab, var(--white) 24%, transparent); stroke-width: 1.2; }
+.rays .c-scale path.maj { stroke: color-mix(in oklab, var(--white) 52%, transparent); stroke-width: 1.6; }
+.rays .rose { stroke-dasharray: 1 1; }
+.rays .c-wave { fill: none; stroke: var(--spot); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+/* the bracket, bent round the disc: it waits top right, where the opening's
+   bracket was, and swings to the way under the pointer with a little
+   overshoot */
+.rays .c-brk { transform-origin: 0 0; transform: rotate(calc(var(--ba, 36deg) * -1)); transition: transform .8s cubic-bezier(.3, 1.4, .45, 1); }
+.rays .c-brk__arc { fill: none; stroke: var(--spot); stroke-width: 8; stroke-linejoin: miter; stroke-dasharray: 1 1; transition: stroke-width .35s var(--ease); }
+.rays.aimed .c-brk__arc { stroke-width: 12; }
+/* the satellite and its tail */
+.rays .sat, .rays .sat-tail { opacity: 0; transition: opacity .35s; }
+.rays.sat-on .sat { opacity: 1; }
+.rays.sat-on .sat-tail--0 { opacity: .95; }
+.rays.sat-on .sat-tail--1 { opacity: .45; }
+.rays.sat-on .sat-tail--2 { opacity: .18; }
+.sat__glow { fill: var(--spot); filter: blur(5px); opacity: .85; }
+.sat__core { fill: var(--spot); }
+.sat-tail { fill: none; stroke: var(--spot); stroke-width: 2.6; stroke-linecap: round; }
+.hub__mid { transition: opacity .3s, transform .5s var(--ease); }
+.hub__mid .hub__idx { font: 500 clamp(9px, 1.3vmin, 11px) var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--spot); margin: 0 auto 1.8vmin; max-width: none; }
+
+/* -- out of the opening. Times count from the moment the map is shown,
+   which is when the ball leaves its ring; it reaches the middle at .84s.
+   While it flies, the dotted orbit closes in on the middle like a lens
+   finding focus; when it lands the disc pops, a yellow ring runs out, the
+   rim draws itself round, the bracket is drawn, and the five ways shoot
+   out along their rays. The props burst from the middle with them. */
+.stage[data-from="open"] .hub.on { transition: opacity .25s ease .1s, transform .7s var(--ease); }
+.stage[data-from="open"] .hub.on .c-orbit { animation: spin 140s linear infinite reverse, focus .8s cubic-bezier(.3, 0, .2, 1) .1s backwards; }
+.stage[data-from="open"] .hub.on .c-disc { animation: pop .75s cubic-bezier(.3, 1.5, .5, 1) .8s backwards; }
+.stage[data-from="open"] .hub.on .c-wave { animation: wave 1.1s cubic-bezier(.1, .7, .3, 1) .82s; }
+.stage[data-from="open"] .hub.on .rose { animation: draw .9s var(--ease) .84s backwards; }
+.stage[data-from="open"] .hub.on .rose-teeth { animation: spin 90s linear infinite, fadein .8s ease .9s backwards; }
+.stage[data-from="open"] .hub.on .c-scale { animation: tickin 1.1s var(--ease) .86s backwards; }
+.stage[data-from="open"] .hub.on .c-brk__arc { animation: draw .7s var(--ease) 1.05s backwards; }
+.stage[data-from="open"] .hub.on .notch { animation: fadein .4s ease 1.05s backwards; }
+.stage[data-from="open"] .hub.on .ray { animation: rayin .6s var(--ease) backwards; animation-delay: 1.1s; }
+.stage[data-from="open"] .hub.on .dir { animation: shootout .85s cubic-bezier(.2, .9, .3, 1.12) backwards; animation-delay: calc(1.05s + var(--n, 0) * .08s); }
+.stage[data-from="open"] .hub.on .hub__idx { animation: rise .6s var(--ease) .92s backwards; }
+.stage[data-from="open"] .hub.on .hub__mid h2 { animation: lift .8s var(--ease) .96s backwards; }
+.stage[data-from="open"] .hub.on .hub__mid p:not(.hub__idx) { animation: rise .6s var(--ease) 1.15s backwards; }
+.stage[data-from="open"] .hub.on .pf { animation: propin 1.15s cubic-bezier(.2, .85, .25, 1.08) backwards; animation-delay: calc(.86s + var(--i) * .035s); }
+@keyframes focus { from { opacity: 0; transform: scale(1.8) rotate(-50deg); } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes wave { from { opacity: 1; transform: scale(.12); stroke-width: 7; } to { opacity: 0; transform: scale(1.9); stroke-width: 1; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes tickin { from { opacity: 0; transform: rotate(-70deg) scale(.86); } }
+@keyframes rayin { from { opacity: 0; transform: scale(.55); } }
+@keyframes shootout { from { opacity: 0; transform: translate(calc(var(--x) * -24vmin), calc(var(--y) * -24vmin)) scale(.35); } 55% { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes lift { from { opacity: 0; transform: translateY(35%); clip-path: inset(0 0 100% 0); } to { clip-path: inset(-20%); } }
+@keyframes propin { from { opacity: 0; transform: translate(var(--ox), var(--oy)) scale(.1) rotate(-160deg); } 45% { opacity: 1; } }
+
+/* -- back from a room: the arrowhead comes home and docks in the way you
+   came back by; the arrows pop back one after another and the props fly
+   in with it, along the way it came (--fx --fy, set by js/landing.js) */
+.stage:not([data-from="open"]) .hub.on .dir .node { animation: renode .65s cubic-bezier(.3, 1.5, .5, 1) backwards; animation-delay: calc(.32s + var(--n, 0) * .05s); }
+.stage:not([data-from="open"]) .hub.on .c-disc { animation: pop .6s cubic-bezier(.3, 1.4, .5, 1) .2s backwards; }
+.stage:not([data-from="open"]) .hub.on .hub__mid h2 { animation: lift .6s var(--ease) .38s backwards; }
+.stage:not([data-from="open"]) .hub.on .pf { animation: propback 1s cubic-bezier(.2, .8, .25, 1) backwards; animation-delay: calc(.2s + var(--i) * .03s); }
+@keyframes renode { from { opacity: 0; transform: scale(.4) rotate(-40deg); } }
+@keyframes propback { from { opacity: 0; transform: translate(calc(var(--fx, 0) * -34vmin), calc(var(--fy, 0) * -34vmin)); } 40% { opacity: 1; } }
+
+/* -- leaving: the words sink, the other ways step back, and the props,
+   already turned the way you go, fly off along it after the arrowhead */
+.hub.leaving .hub__mid { opacity: 0; transform: translate(-50%, -50%) scale(.9); }
+.hub.leaving .dir:not(.aim) { opacity: .12; }
+.hub.leaving .pf { opacity: 0; transform: translate(calc(var(--fx, 0) * 70vmin), calc(var(--fy, 0) * 70vmin)); transition: transform .85s cubic-bezier(.6, 0, .5, 1) calc(.1s + var(--i) * .025s), opacity .3s ease calc(.55s + var(--i) * .025s); }
+.hub.leaving .pr { transition-duration: .3s; transition-delay: 0s; }
+
+/* the ball has left the opening's ring */
+.launched .invite .endfill, .launched .handle .glow, .launched .handle .core { opacity: 0 !important; transition: opacity .12s; }
+
+/* ------------------------------------------------------------- the props */
+/* The page's own shapes, loose round the compass, each going through its
+   own small motion: the grey panel with its bracket walking round its
+   corners, a square rolling over and back, a ring with the ball going
+   round it, a bar swinging from a pin, two arcs turning against each
+   other, a level meter, two toothed wheels in mesh, a cross drifting on
+   a figure of eight; and two heads and a dotted trail. js/landing.js
+   turns the heads and the trail (--r): at rest they go with the flow
+   round the compass, aiming at a way turns them to it. Every part is
+   drawn a little towards the way aimed at (--ax --ay), and going there
+   they all fly off after the arrowhead. Four layers: .prop is placed
+   and leans with the pointer by its depth --d, .pf flies, .pr turns and
+   is drawn, .ps is the shape. */
+.props { position: absolute; inset: 0; pointer-events: none; }
+.prop { position: absolute; width: 0; height: 0; transform: translate3d(calc(var(--hx, 0) * var(--d) * -26px), calc(var(--hy, 0) * var(--d) * -20px), 0); transition: transform 1s var(--ease); }
+.pf, .pr { position: absolute; left: 0; top: 0; display: block; }
+.pf { transition: transform .9s var(--ease), opacity .5s ease; }
+.pr { transform: translate(var(--ax, 0px), var(--ay, 0px)) rotate(var(--r, 0deg)); transition: transform .95s cubic-bezier(.3, 1.45, .45, 1) var(--dl, 0s); }
+.props.snap .pr { transition: none; }
+.ps { position: absolute; display: block; width: var(--s); height: var(--h, var(--s)); margin: calc(var(--h, var(--s)) / -2) 0 0 calc(var(--s) / -2); }
+.ps::before, .ps::after { content: ""; position: absolute; display: block; }
+:root { --slab: rgba(46, 46, 46, .85); --faint: color-mix(in oklab, var(--white) 42%, transparent); }
+
+/* the panel, and its bracket walking round it a corner at a time */
+.pp-panel .ps { background: var(--slab); animation: breathe 10s var(--ease) infinite; }
+.pp-panel .ps::after { inset: -16%; background: linear-gradient(var(--spot), var(--spot)) 100% 0 / 46% .95vmin no-repeat, linear-gradient(var(--spot), var(--spot)) 100% 0 / .95vmin 46% no-repeat; animation: corners 10s cubic-bezier(.7, 0, .2, 1) infinite; }
+@keyframes corners { 0%, 18% { transform: rotate(0); } 25%, 43% { transform: rotate(90deg); } 50%, 68% { transform: rotate(180deg); } 75%, 93% { transform: rotate(270deg); } 100% { transform: rotate(360deg); } }
+@keyframes breathe { 0%, 18%, 50%, 68%, 100% { transform: scale(1); } 25%, 43%, 75%, 93% { transform: scale(.9); } }
+/* a square rolling over its edge three times, and back */
+.pp-roll .ps { background: var(--slab); outline: 1px solid var(--faint); transform-origin: 100% 100%; animation: roll 7s cubic-bezier(.6, 0, .3, 1) infinite; }
+.pp-roll .ps::after { left: 35%; top: 35%; width: 30%; height: 30%; border-radius: 50%; background: var(--spot); }
+@keyframes roll {
+  0%, 6% { transform: translateX(0) rotate(0); transform-origin: 100% 100%; } 14% { transform: translateX(0) rotate(90deg); transform-origin: 100% 100%; }
+  14.01%, 18% { transform: translateX(100%) rotate(0); transform-origin: 100% 100%; } 26% { transform: translateX(100%) rotate(90deg); transform-origin: 100% 100%; }
+  26.01%, 30% { transform: translateX(200%) rotate(0); transform-origin: 100% 100%; } 38% { transform: translateX(200%) rotate(90deg); transform-origin: 100% 100%; }
+  38.01%, 54% { transform: translateX(300%) rotate(0); transform-origin: 0 100%; } 62% { transform: translateX(300%) rotate(-90deg); transform-origin: 0 100%; }
+  62.01%, 66% { transform: translateX(200%) rotate(0); transform-origin: 0 100%; } 74% { transform: translateX(200%) rotate(-90deg); transform-origin: 0 100%; }
+  74.01%, 78% { transform: translateX(100%) rotate(0); transform-origin: 0 100%; } 86% { transform: translateX(100%) rotate(-90deg); transform-origin: 0 100%; }
+  86.01%, 100% { transform: translateX(0) rotate(0); transform-origin: 100% 100%; } }
+/* a dotted ring, the ball going round it, a small panel turning inside */
+.pp-orbit .ps { border-radius: 50%; border: 2px dotted var(--faint); }
+.pp-orbit .ps::before { inset: -2px; background: radial-gradient(circle at 50% 0, var(--spot) 0 .7vmin, transparent .75vmin); animation: spin 5.5s cubic-bezier(.45, .05, .55, .95) infinite; }
+.pp-orbit .ps::after { left: 32%; top: 32%; width: 36%; height: 36%; background: var(--slab); outline: 1px solid var(--faint); animation: spinpulse 11s var(--ease) infinite; }
+@keyframes spinpulse { 50% { transform: rotate(-180deg) scale(.6); } to { transform: rotate(-360deg); } }
+/* a bar swinging from a pin, a weight on its end */
+.pp-pend .ps { --h: calc(var(--s) * 1.2); width: .75vmin; margin-left: -.375vmin; background: var(--spot); transform-origin: 50% 0; animation: swing 2.8s ease-in-out infinite alternate; }
+.pp-pend .ps::before { left: 50%; top: 0; width: 1.6vmin; height: 1.6vmin; margin: -.8vmin 0 0 -.8vmin; border-radius: 50%; background: var(--white); }
+.pp-pend .ps::after { left: 50%; bottom: 0; width: calc(var(--s) * .38); height: calc(var(--s) * .38); margin: 0 0 calc(var(--s) * -.19) calc(var(--s) * -.19); background: var(--slab); outline: 1px solid var(--faint); animation: swing 2.8s ease-in-out infinite alternate-reverse; }
+@keyframes swing { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
+/* two arcs turning against each other, at changing speeds */
+.pp-arcs .ps { border-radius: 50%; border: .95vmin solid transparent; border-top-color: var(--spot); border-right-color: var(--spot); animation: spin 6s cubic-bezier(.7, 0, .3, 1) infinite; }
+.pp-arcs .ps::after { inset: 22%; border-radius: 50%; border: 2px solid transparent; border-bottom-color: var(--white); border-left-color: var(--white); opacity: .6; animation: spin 4s cubic-bezier(.5, 0, .5, 1) infinite reverse; }
+/* a level meter */
+.pp-meter .ps { --h: calc(var(--s) * .62); background: linear-gradient(var(--spot), var(--spot)) 0 0 / 100% .75vmin no-repeat; }
+.pp-meter .ps::before, .pp-meter .ps::after { left: 0; height: .75vmin; background: var(--spot); transform-origin: 0 50%; animation: meter 1.9s ease-in-out infinite alternate; }
+.pp-meter .ps::before { top: calc(50% - .375vmin); width: 72%; }
+.pp-meter .ps::after { bottom: 0; width: 44%; opacity: .55; animation-duration: 2.7s; }
+.pp-meter .ps { animation: meter 3.3s ease-in-out infinite alternate; transform-origin: 0 50%; }
+@keyframes meter { from { transform: scaleX(.3); } }
+/* two toothed wheels in mesh */
+.pp-gear .ps::before, .pp-gear .ps::after { border-radius: 50%; border: .55vmin dotted color-mix(in oklab, var(--white) 60%, transparent); }
+.pp-gear .ps::before { inset: 0; animation: spin 16s linear infinite; }
+.pp-gear .ps::after { width: 52%; height: 52%; left: 88%; top: 62%; border-color: var(--spot); animation: spin 8.3s linear infinite reverse; }
+/* a cross drifting on a figure of eight, turning as it goes */
+.pp-plus .ps { background: linear-gradient(var(--faint), var(--faint)) 50% 50% / 100% 2px no-repeat, linear-gradient(var(--faint), var(--faint)) 50% 50% / 2px 100% no-repeat; animation: eight 9s ease-in-out infinite, spin 9s linear infinite; }
+@keyframes eight { 0%, 100% { translate: 0 0; } 25% { translate: 2.4vmin 1.4vmin; } 50% { translate: 0 0; } 75% { translate: -2.4vmin 1.4vmin; } }
+/* a head: the bracket's corner, turned to point right */
+.pp-head .ps { width: calc(var(--s) * .72); height: calc(var(--s) * .72); margin: calc(var(--s) * -.36) 0 0 calc(var(--s) * -.6); border: 0 solid var(--spot); border-width: .95vmin .95vmin 0 0; transform: rotate(45deg); }
+/* a trail: the opening's dotted line, running the way it points */
+.pp-trail .ps { --h: 2px; background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--white) 50%, transparent) 0 2px, transparent 2px 9px); animation: run 1.2s linear infinite; }
+@keyframes run { to { background-position: 9px 0; } }
+/* the ball */
+.pp-dot .ps { border-radius: 50%; background: var(--spot); box-shadow: 0 0 14px 3px rgba(242, 194, 48, .45); animation: beat 3.2s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(.55); opacity: .6; } }
+
+/* ----------------------------------------------- the ball, in flight */
+.comet { position: absolute; left: 0; top: 0; z-index: 7; border-radius: 50%; background: var(--spot); box-shadow: 0 0 34px 8px rgba(242, 194, 48, .45), 0 0 0 12px rgba(242, 194, 48, .12); opacity: 0; pointer-events: none; will-change: transform; }
+.comet.on { opacity: 1; }
+
+/* ------------------------------------------------------- the arrowhead */
+/* The head of the way you took, flying ahead of the move. Its outer
+   corner is its tip (transform-origin), so it is placed by that corner;
+   on landing it grows into the bracket of the place you reach. Two fainter
+   copies follow it a few frames behind. */
+.darts { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.dart { position: absolute; left: 0; top: 0; border: 0 solid var(--spot); border-width: 7px 7px 0 0; transform-origin: 100% 0; opacity: 0; will-change: transform; }
+/* a room reached by the arrowhead: its bracket is hidden until the head lands on it */
+.room.darted .brk { transition: none; clip-path: inset(0); visibility: hidden; }
+.room.darted.landed .brk { visibility: visible; }
+/* to the editor: the plane fades as the arrowhead goes */
+/* into the editor: everything but the new page fades to the editor's dark */
+.stage.exiting > :not(.handoff) { opacity: 0; transition: opacity .5s ease .12s; }
+
+@media (max-width: 820px), (max-aspect-ratio: 5/4) {
+  .props { display: none; }
+}
+/* on a phone the start's label sits under its node, where the sentence was */
+@media (max-width: 820px) {
+  .hub__mid p:not(.hub__idx) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps, .ps::before, .ps::after, .rays *, .hub .dir, .hub .node, .node *, .hub__mid > * { animation: none !important; }
+  .darts, .comet { display: none; }
+  .pr, .pf { transition: none !important; }
+  .room, .room.on { transition-duration: .001ms !important; transition-delay: 0s !important; }
+}
+
+/* =============================================== sound on / off */
+/* Four short bars, the level meter from the map's parts: they move while
+   sound is on and lie flat when it is off. */
+.snd { position: absolute; right: 22px; top: 14px; z-index: 5; display: flex; align-items: center; gap: 9px; height: 30px; padding: 0 4px; border: 0; background: none; cursor: pointer; font: 700 9px var(--head); letter-spacing: .22em; text-transform: uppercase; color: color-mix(in oklab, var(--white) 46%, transparent); transition: color .25s; }
+.snd[hidden] { display: none; }
+.snd:hover, .snd:focus-visible { color: var(--white); }
+.snd:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
+.snd__bars { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+.snd__bars i { width: 3px; height: 100%; background: var(--spot); transform-origin: 50% 100%; animation: level 1.1s ease-in-out infinite alternate; }
+.snd__bars i:nth-child(2) { animation-duration: .8s; animation-delay: -.3s; }
+.snd__bars i:nth-child(3) { animation-duration: 1.3s; animation-delay: -.7s; }
+.snd__bars i:nth-child(4) { animation-duration: .95s; animation-delay: -.15s; }
+@keyframes level { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.snd[aria-pressed="false"] .snd__bars i { animation: none; transform: scaleY(.2); background: color-mix(in oklab, var(--white) 40%, transparent); transition: transform .3s var(--ease); }
+.snd b::after { content: " on"; }
+.snd[aria-pressed="false"] b::after { content: " off"; }
+.snd:active .snd__bars { transform: scale(.9); }
+@media (max-width: 820px) { .snd b { display: none; } .snd { right: 14px; top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .snd__bars i { animation: none; transform: scaleY(.7); } }
+
+/* =============================================== the page you will write on */
+/* Out of the yellow disc or the button: a yellow line, then the page under
+   it, the size and place of the editor's page, with the top of a new
+   document set on it (js/landing.js toEditor, js/arrive.js in the editor). */
+.handoff { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 30; display: none; overflow: hidden; pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(30, 28, 24, .06), 0 2px 4px rgba(0, 0, 0, .2), 0 24px 60px -18px rgba(0, 0, 0, .65); }
+.handoff.on { display: block; }
+.handoff::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--spot); transition: opacity .45s ease .1s; }
+.handoff.write::before { opacity: 0; }
+.handoff i { position: absolute; border-radius: 1px; transform: scaleX(0); transform-origin: 0 50%; transition: transform .4s var(--ease); }
+.handoff i.c { transform-origin: 50% 50%; }
+.handoff.write i { transform: none; }
+.ho-ink { background: rgba(20, 16, 12, .8); }
+.ho-mid { background: rgba(20, 16, 12, .32); }
+.ho-faint { background: rgba(20, 16, 12, .13); }
+.handoff b { position: absolute; width: 2px; background: #14100c; opacity: 0; }
+.handoff.write b { opacity: 1; animation: blink 1s steps(2, start) .3s infinite; }
+@media (prefers-reduced-motion: reduce) { .handoff { display: none !important; } }
