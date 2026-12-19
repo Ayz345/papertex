@@ -13,7 +13,7 @@
      TeX Live is deployed beside the page — and Dropbox's two API hosts,
      which the page calls only after a user turns on Dropbox backup; the
      web build keeps them only when papertex-dropbox below is set. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-gmWrMuaZtWqP6bl34lkL6gOgRrKALrmo8Np1srAJYgY=' 'sha256-BTJyM//T36beMA6SX6sm1ZiI/X46wKqND3Kylbm02vs=' 'sha256-iLLwQ43GJM349ojgEIJUV6PNeNlngArQDFJ9bC3JBNA=' 'sha256-MJ5zhakDm7hm0lVafVeFb1BEOQ4+tODFM3S4D+QdsgU=' 'sha256-gBznwgsA4TAwZV5X5LOTdr5Pb4jXQ+rQXvrlf1thvOs=' 'sha256-UIRBwL6hyAquHMoKmJprK4BanuZapRSP6YD6EuYRBgs=' 'sha256-BjfGtGtv2t1HdS9KXb5wc8upklsPZvL5vk0n9720zUQ=' 'sha256-TNb6Q7QmoiKM7FMlwB0unFKyyPveH3KqQoWz8x5wPuw=' 'sha256-CoZh+jYl8McHKRJEdhGuWtNb3QxVr4ajm91zizVx52o=' 'sha256-eRyB0e9MwcV/sN/Bkhv2uITPtCubhMwZrfU9ePEG2XU=' 'sha256-gTXpx1MqBsqZrci2XKPyfaRAhleCjx+MQvyPz6Ia6r8=' 'sha256-m6ZufmdvKdyk6Jk2FHD7vFynWbDROIwnBtSY5MCstIY=' 'sha256-fVO5tz1S4ift4e9onmBBSpbuGXBHjeyvVjnHCH/V/74=' 'sha256-XlfSxbmCZgBcj14VoMgRy+6VlvjBU3PIAEh5AKktxyM=' 'sha256-PELHPcRMzs0VEst+affQ+UKmlkviwOym4W2BWkYJq5M=' 'sha256-8pKaQF1tkxeLhGaQRindJVGvU+UQKwiqACC5Q69e8aY=' 'sha256-wYDTC1URsasXAPXC5T/LqgCMnhZf+VIbKOzL0ClIhAI=' 'sha256-FWjDUirz5bCvhhCAJBYU5gyV/RfSY+6TqRgc1PGFJc8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.siglum.org https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-gmWrMuaZtWqP6bl34lkL6gOgRrKALrmo8Np1srAJYgY=' 'sha256-BTJyM//T36beMA6SX6sm1ZiI/X46wKqND3Kylbm02vs=' 'sha256-iLLwQ43GJM349ojgEIJUV6PNeNlngArQDFJ9bC3JBNA=' 'sha256-MJ5zhakDm7hm0lVafVeFb1BEOQ4+tODFM3S4D+QdsgU=' 'sha256-gBznwgsA4TAwZV5X5LOTdr5Pb4jXQ+rQXvrlf1thvOs=' 'sha256-UIRBwL6hyAquHMoKmJprK4BanuZapRSP6YD6EuYRBgs=' 'sha256-BjfGtGtv2t1HdS9KXb5wc8upklsPZvL5vk0n9720zUQ=' 'sha256-TNb6Q7QmoiKM7FMlwB0unFKyyPveH3KqQoWz8x5wPuw=' 'sha256-CoZh+jYl8McHKRJEdhGuWtNb3QxVr4ajm91zizVx52o=' 'sha256-eRyB0e9MwcV/sN/Bkhv2uITPtCubhMwZrfU9ePEG2XU=' 'sha256-gTXpx1MqBsqZrci2XKPyfaRAhleCjx+MQvyPz6Ia6r8=' 'sha256-m6ZufmdvKdyk6Jk2FHD7vFynWbDROIwnBtSY5MCstIY=' 'sha256-fVO5tz1S4ift4e9onmBBSpbuGXBHjeyvVjnHCH/V/74=' 'sha256-XlfSxbmCZgBcj14VoMgRy+6VlvjBU3PIAEh5AKktxyM=' 'sha256-PELHPcRMzs0VEst+affQ+UKmlkviwOym4W2BWkYJq5M=' 'sha256-8pKaQF1tkxeLhGaQRindJVGvU+UQKwiqACC5Q69e8aY=' 'sha256-wYDTC1URsasXAPXC5T/LqgCMnhZf+VIbKOzL0ClIhAI=' 'sha256-xed5ViqhcAu9xCpUnj4lmRo6AaeLqpPhcE0AckfDboI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.siglum.org https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <!-- Where the compiler's wasm and TeX Live live, if not beside this page
      (engine/texlive/) or on the public CDN. See DEPLOY.md. -->
 <meta name="papertex-engine" content="">
@@ -26,7 +26,7 @@
 <meta property="og:title" content="PaperTeX — write on the page, get the LaTeX">
 <meta property="og:description" content="A free LaTeX editor in your browser: write on a page that looks like the PDF, and get clean, compilable LaTeX. No account, nothing uploaded.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#faf8f0">
 <link rel="icon" href="data:image/png;base64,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">
 <style>
 /* css/fonts.css */
@@ -148,32 +148,30 @@
 </style>
 <style>
 /* css/app.css */
-/* PaperTeX — application chrome around the paper.
-   The home page's world (css/landing.css): near-black chrome, light type,
-   one yellow accent used sparingly, and the light sheet as the only bright
-   thing on the desk. Greys are mixes of #111111 and #f3efe6. */
+/* PaperTeX editor. Night blue, sea green and the apricot caret from Flow.
+   Keep the document itself independent of the workspace theme. */
 
 :root {
   color-scheme: dark;
-  --ink:        #f3efe6;   /* type on the dark (home page --white) */
-  --ink-2:      #cfcbc2;   /* secondary text */
-  --muted:      #a9a59d;   /* labels, hints */
-  --faint:      #8c8981;   /* placeholders, disabled */
-  --panel:      #1a1a1a;   /* side panel, dialogs, popups */
-  --chrome:     #161616;   /* rails */
-  --chrome-2:   #2a2927;   /* hover on rails */
-  --line:       #363531;   /* borders */
-  --line-2:     #262523;   /* hairlines inside panels */
-  --night:      #f3efe6;   /* the chosen segment: a light chip on the dark */
+  --ink:        #f3f1e6;   /* type on the dark */
+  --ink-2:      #d7e5e1;   /* secondary text */
+  --muted:      #b2c8c9;   /* labels, hints */
+  --faint:      #98b3b7;   /* placeholders, disabled */
+  --panel:      #193944;   /* side panel, dialogs, popups */
+  --chrome:     #14323e;   /* rails */
+  --chrome-2:   #254a53;   /* hover on rails */
+  --line:       #36545e;   /* borders */
+  --line-2:     #25434e;   /* hairlines inside panels */
+  --night:      #f3f1e6;   /* the chosen segment: a light chip on the dark */
   --ease:       cubic-bezier(.2, .7, .2, 1);
-  --desk:       #111111;   /* the surface the sheet lies on */
-  --accent:     #f2c230;   /* the one yellow */
-  --accent-2:   #f2c230;   /* rules and focus */
-  --accent-ink: #f2c230;   /* solid buttons (dark text on it) and accent text */
-  --accent-soft:#2b2615;   /* tinted fill */
+  --desk:       #112b36;   /* the surface the sheet lies on */
+  --accent:     #ffb677;   /* apricot */
+  --accent-2:   #ffb677;   /* rules and focus */
+  --accent-ink: #ffb677;   /* solid buttons (dark text on it) and accent text */
+  --accent-soft:#314543;   /* tinted fill */
   --danger:     #ff8a70;
-  --on-accent:  #111111;   /* text on the yellow */
-  --ring-light: #7a5900;   /* focus/selection rings on light islands (the sheet, grid cells) */
+  --on-accent:  #112b36;   /* text on apricot */
+  --ring-light: #176157;   /* focus/selection rings on light islands (the sheet, grid cells) */
   --ui: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "SF Mono", monospace;
   --serif: "PaperTeX", "PaperTeX AMS", "Latin Modern Roman", "CMU Serif", "Times New Roman", Times, serif;
@@ -187,7 +185,7 @@
   --ink: #23262b; --ink-2: #4b5058; --muted: #5f646d; --faint: #6f737a;
   --panel: #fffefb; --chrome: #f1eee8; --chrome-2: #e8e4dc;
   --line: #dcd8d0; --line-2: #ebe7e0; --night: #23262b;
-  --accent: #7a5900; --accent-2: #7a5900; --accent-ink: #7a5900; --accent-soft: #fbf1d4;
+  --accent: #176157; --accent-2: #176157; --accent-ink: #176157; --accent-soft: #e2f2e9;
   --danger: #a8250d; --on-accent: #fffefb;
 }
 
@@ -208,29 +206,24 @@ button { font-family: inherit; }
 .paper :focus-visible, .st-paper :focus-visible { outline-color: var(--ring-light); }
 
 /* ------------------------------------------------------------------- topbar */
-/* the home page's nav: warm, translucent, the name in Computer Modern */
+/* The paper-coloured toolbar keeps its own light colour scheme. */
 .top {
-  height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 12px;
-  background: rgba(17, 17, 17, .92);
-  -webkit-backdrop-filter: saturate(1.2) blur(12px); backdrop-filter: saturate(1.2) blur(12px);
-  border-bottom: 1px solid rgba(243, 239, 230, .1); box-shadow: 0 10px 30px -26px rgba(0, 0, 0, .7);
+  --ink: #183737; --ink-2: #294543; --muted: #596863; --faint: #576b62;
+  --line: #d8d9cc; --accent: #ad4826; --danger: #a02c1a;
+  height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 16px;
+  background: #faf8f0; color: var(--ink); color-scheme: light;
+  border-bottom: 1px solid var(--line);
   position: relative; z-index: 40; flex: 0 0 auto;
 }
 .brand {
-  display: flex; align-items: center; gap: 9px; padding: 0 10px 0 2px; margin-right: 2px; min-height: 40px;
-  text-decoration: none; color: inherit; border-radius: 8px;
+  display: flex; align-items: center; gap: 7px; margin-right: 10px; min-height: 40px;
+  text-decoration: none; color: #185851; border-radius: 5px;
 }
-.brand img { width: 26px; height: 26px; transition: transform .5s cubic-bezier(.3, 1.4, .5, 1); }
-.brand:hover img { transform: rotate(-8deg) scale(1.06); }
-.brand:hover b { color: var(--ink); }
+.brand:hover { color: #a94728; }
+.brand b { font: 700 21px/1 var(--serif); letter-spacing: -.035em; color: var(--ink); }
+.tsep { width: 1px; height: 18px; background: var(--line); margin: 0 6px; }
 .helpabout { margin: 22px 0 0; font-size: 12.5px; color: var(--muted); }
 .helpabout a { color: var(--accent); }
-.brand b { font: 700 19px/1 var(--serif); letter-spacing: -.01em; color: var(--ink); }
-.brand i {
-  font-style: normal; font-size: 9.5px; color: var(--muted);
-  letter-spacing: .085em; text-transform: uppercase;
-}
-.tsep { width: 1px; height: 22px; background: rgba(243, 239, 230, .16); margin: 0 6px; }
 
 /* save state, beside the name: quiet when fine, red when not */
 .savestate { font-size: 11px; color: var(--faint); margin-right: 6px; white-space: nowrap; cursor: default; }
@@ -248,99 +241,153 @@ button { font-family: inherit; }
 .backupstate:hover { color: var(--ink); border-color: var(--line); }
 .backupstate.saving { color: var(--muted); }
 .backupstate.saving::before { content: "↻ "; display: inline-block; }
-.backupstate.paused, .backupstate.auth { color: var(--accent-ink); border-color: #6b5718; background: var(--accent-soft); }
-.backupstate.failed { color: var(--danger); border-color: #7a3626; background: #3a1d17; font-weight: 600; }
+.backupstate.paused, .backupstate.auth { color: var(--accent-ink); border-color: #875e40; background: var(--accent-soft); }
+.backupstate.failed { color: #ffae9c; border-color: #7a3626; background: #3a1d17; font-weight: 600; }
 .backupstate.failed::before { content: "● "; }
 @media (max-width: 760px) { .backupstate.ok, .backupstate.saving { display: none; } }
 
 /* the banner under the toolbar */
 .savebar {
-  display: none; position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
-  z-index: 60; width: min(760px, calc(100% - 32px));
-  align-items: center; gap: 10px; padding: 9px 10px 9px 14px; border-radius: 9px;
-  background: #2b2615; border: 1px solid #6b5718; color: #f3e3b0; font-size: 12.5px; line-height: 1.45;
+  display: none; position: relative; flex: none; max-height: 35vh; overflow: auto;
+  z-index: 20; justify-content: center;
+  align-items: center; gap: 10px; padding: 9px 16px;
+  background: #20464b; border-bottom: 1px solid #43656a; color: var(--ink); font-size: 12.5px; line-height: 1.45;
   box-shadow: 0 10px 28px -12px rgba(0, 0, 0, .3);
 }
 .savebar.on { display: flex; }
 .savebar.failed, .savebar.volatile { background: #3a1d17; border-color: #7a3626; color: #ffc9bb; }
-.savebar-t { flex: 1 1 auto; }
+.savebar-t { max-width: 96ch; }
+@media screen {
+  body { display: flex; flex-direction: column; }
+  body > .wrap { flex: 1 1 auto; height: auto; min-height: 0; }
+}
+@media (max-width: 760px) {
+  .savebar { flex-wrap: wrap; justify-content: flex-start; gap: 8px; padding: 10px 14px; }
+  .savebar-t { flex: 1 0 100%; }
+  .savebar .savebar-b { min-height: 34px; }
+}
 .savebar-b {
   flex: 0 0 auto; border: 1px solid rgba(243, 239, 230, .22); background: rgba(243, 239, 230, .06);
   border-radius: 6px; padding: 5px 11px; font-size: 12px; cursor: pointer; color: inherit;
 }
 .savebar-b.primary { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); font-weight: 500; }
 .savebar.failed .savebar-b.primary, .savebar.volatile .savebar-b.primary { background: var(--danger); border-color: var(--danger); }
-/* toolbar buttons answer like the home page's: hover lifts, press pushes in */
+/* Keep all actions aligned and stationary while typing. */
 .tb {
-  border: 1px solid transparent; background: transparent; color: var(--ink-2);
-  border-radius: 8px; padding: 7px 11px; cursor: pointer; font-size: 12.5px; font-weight: 500;
-  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-  transition: background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .2s ease, transform .15s var(--ease);
+  height: 34px; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; color: var(--ink-2); padding: 0 10px;
+  cursor: pointer; font: 550 13px/1 var(--ui); white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  transition: background-color .15s, color .15s, border-color .15s;
 }
-.tb:hover { background: rgba(243, 239, 230, .08); color: var(--ink); transform: translateY(-1px); }
-.tb:active { transform: translateY(1px) scale(.96); transition-duration: .06s; }
-.tb:disabled { opacity: .3; cursor: default; }
-.tb:disabled:hover, .tb:disabled:active { background: transparent; transform: none; }
+.tb:hover, #btnFile[aria-expanded=true] { background: #ebece1; color: var(--ink); }
+.tb:active { background: #dde5da; }
+.tb:disabled { color: #a5aba2; background: transparent; cursor: default; }
+#btnUndo, #btnRedo { padding-inline: 7px; }
 .tb.primary {
-  background: var(--accent-ink); color: var(--on-accent); border-color: var(--accent-ink); font-weight: 600;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .15) inset, 0 8px 18px -10px rgba(0, 0, 0, .8);
+  background: #154c47; color: #fffcf2; border: 0; font-weight: 600;
+  padding: 0 15px; margin-left: 10px;
 }
-.tb.primary:hover { background: #ffd75a; border-color: #ffd75a; color: var(--on-accent); box-shadow: 0 1px 0 rgba(255, 255, 255, .15) inset, 0 14px 22px -12px rgba(0, 0, 0, .9); }
-.tb.ghost { background: var(--panel); border-color: transparent; box-shadow: 0 0 0 1px rgba(243, 239, 230, .13); }
-.tb.ghost:hover { background: #262523; box-shadow: 0 0 0 1px rgba(243, 239, 230, .2), 0 8px 18px -14px rgba(0, 0, 0, .45); }
-@media (prefers-reduced-motion: reduce) { .tb, .tb:hover, .tb:active { transition: none; transform: none; } }
-/* laptops: the same buttons, packed closer, so Compile PDF stays on screen */
-@media (max-width: 1200px) {
-  .top { gap: 2px; padding: 0 8px; }
-  .tb { padding: 6px 7px; }
-  .tsep { margin: 0 3px; }
-  .brand { padding-right: 6px; }
+.tb.primary svg { color: #ffc08b; }
+.tb.primary:hover { background: #0f3938; }
+.tb svg, .file-action svg, #groups svg {
+  width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.55;
+  stroke-linecap: round; stroke-linejoin: round; flex: none;
 }
-.tb .k { font-size: 14px; line-height: 1; }
-.spacer { flex: 1 1 auto; }
-/* the toolbar earns its width back on narrow screens */
-@media (max-width: 1280px) { .brand i { display: none; } }
-/* Narrower than the toolbar (about 990px: a half-screen window, a tablet,
-   a phone): it scrolls sideways rather than cutting buttons off, and
-   Compile PDF stays pinned at the right end, over a fade that shows there
-   is more to scroll to. */
+#btnFile svg, #groups svg { width: 14px; }
+#btnPal, #btnPanel { position: relative; }
+#btnPal[aria-expanded=true] { color: #146552; }
+#btnPanel[aria-expanded=true] { color: #904327; }
+#btnPal[aria-expanded=true]::after, #btnPanel[aria-expanded=true]::after {
+  content: ""; position: absolute; inset: auto 8px -9px; height: 3px;
+  border-radius: 2px 2px 0 0; background: currentColor;
+}
+#btnPalette {
+  width: clamp(180px, 21vw, 340px); color: #53635e; font-weight: 400;
+  background: #f1f0e8; border-color: #dedfd4; gap: 9px; justify-content: flex-start;
+}
+#btnPalette:hover { border-color: #a9bbae; background: #fffef9; }
+#commandKey {
+  margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  padding: 3px 5px; background: #faf8f0; border: 1px solid var(--line);
+  border-radius: 4px; font: 11px/1.1 var(--ui);
+}
+#commandKey:empty { display: none; }
+.spacer { flex: 1 1 0; }
+.savestate:is(.saved,.saving) { min-width: 62px; font-size: 12px; }
+.savestate.saved { color: #366858; }
+.savestate:is(.saved,.saving)::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px;
+  background: currentColor; border-radius: 50%; vertical-align: middle;
+}
+.savestate.saving::before { color: var(--accent); }
+.tool-sheet {
+  padding: 6px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); overflow-y: auto; overscroll-behavior: contain;
+  box-shadow: 0 12px 36px -10px #081d2b66;
+}
+.tool-sheet[hidden], .ptab[hidden] { display: none; }
+#files { position: fixed; top: 52px; z-index: 90; width: min(250px, 94vw); }
+#files hr { border: none; border-top: 1px solid var(--line); margin: 5px 6px; }
+.file-action, .ptab {
+  width: 100%; display: flex; align-items: center; gap: 12px; border: 0;
+  padding: 9px 10px; color: var(--ink); font: inherit; background: transparent;
+  border-radius: 4px; cursor: pointer; text-align: left;
+}
+.file-action:hover, .file-action:focus-visible, .ptab:hover, .ptab:focus-visible { background: var(--chrome-2); }
+.file-action svg { color: #aad8c8; }
+#btnNew svg, #btnSave svg { color: var(--accent); }
+#findTools { display: none; }
+/* Reserve space for a connected backup without pushing PDF off screen. */
+@media (min-width: 1001px) and (max-width: 1160px) {
+  .top:has(.backupstate:not([hidden])) #commandKey { display: none; }
+  .top:has(.backupstate:not([hidden])) #btnPalette { width: auto; }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  .top:has(.backupstate:not([hidden])) :is(#btnPal, #btnPanel) span { display: none; }
+}
 @media (max-width: 1000px) {
-  .top { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
-  .top::-webkit-scrollbar { display: none; }
-  .top > * { flex: 0 0 auto; }
-  .top > #btnCompile {
-    position: sticky; right: 0; z-index: 1;
-    box-shadow: -18px 0 14px -4px rgba(17, 17, 17, .96), 0 8px 18px -10px rgba(0, 0, 0, .8);
-  }
-  /* the toolbar's own padding leaves a gap between Compile PDF and the edge:
-     covered, so the buttons scrolling under it don't peek out there */
-  .top > #btnCompile::after, .top > .tb-more::after {
-    content: ''; position: absolute; left: 100%; top: -12px; bottom: -12px; width: 16px;
-    background: rgb(17, 17, 17); pointer-events: none;
-  }
-  .top > .tb-more::after { width: 6px; }
+  .top { gap: 2px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
+  .top > :not(.spacer) { flex: none; }
+  .tb { padding-inline: 7px; }
+  .tsep { margin-inline: 2px; }
+  #btnPalette { width: auto; background: transparent; border-color: transparent; }
+  #btnPalette span, #commandKey { display: none; }
+  .spacer + #btnPalette + .spacer { flex: 0; }
 }
-/* ⋯ — on a phone, the rest of the toolbar as one menu (moreMenu in app.js):
-   commands, shortcuts, print, copy, export and the two panels. Hidden on
-   wider screens, where those buttons have room. ⋯ and Compile PDF both stay
-   pinned at the right end; whatever else does not fit scrolls under them. */
-.tb-more { display: none; }
-.popmenu.moremenu { width: 250px; }
 @media (max-width: 760px) {
-  .top > .tb-more {
-    display: inline-flex; justify-content: center; min-width: 40px; padding-inline: 8px;
-    font-size: 18px; line-height: 1; letter-spacing: .04em;
-    position: sticky; right: 95px; z-index: 1; margin-right: 4px;   /* Make PDF (89px) and a 6px gap */
-    box-shadow: -18px 0 14px -4px rgba(17, 17, 17, .96), 0 0 0 1px rgba(243, 239, 230, .13);
-  }
-  .top > .tb-more[aria-expanded="true"] { background: #262523; box-shadow: -18px 0 14px -4px rgba(17, 17, 17, .96), 0 0 0 1px var(--accent-2); }
-  .top > #btnCompile { min-width: 89px; box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .8); }
-  #btnPalette, #btnHelp, #btnPrint, #btnCopy, #btnTex, #btnPal, #btnPanel, #btnRedo + .tsep { display: none; }
+  .top { gap: 1px; padding-inline: 5px; }
+  .top .tb { min-height: 38px; padding-inline: 6px; }
+  .brand { gap: 3px; margin-right: 3px; }
+  .brand b { font-size: 17px; }
+  .brand svg { width: 27px; }
+  .tb.primary svg { display: none; }
+  #btnPalette, #btnPal span, #btnPanel span, .tsep { display: none; }
+  #findTools { display: flex; }
+  .tb.primary { margin-left: 3px; padding-inline: 10px; }
+  .savestate:is(.saving,.saved) { font-size: 0; min-width: 0; margin: 0 2px 0 0; }
+  .savestate:is(.saving,.saved)::before { margin: 0; }
+  .file-action { min-height: 42px; }
+  .top:has(.backupstate:not([hidden],.ok,.saving)) .savestate:is(.saving,.saved) { display: none; }
+  .top:has(.backupstate:not([hidden],.ok,.saving)) .brand b { display: none; }
+  #btnPal[aria-expanded=true]::after, #btnPanel[aria-expanded=true]::after { bottom: -6px; }
 }
-/* the smallest phones: the mark alone stands for the name */
-@media (max-width: 420px) { .brand b { display: none; } }
-@media (max-width: 1120px) { .tb.ghost#btnOverleaf { font-size: 0; padding: 6px 9px; }
-  .tb.ghost#btnOverleaf::before { content: "Overleaf ↗"; font-size: 12.5px; } }
+@media (max-width: 475px) {
+  .brand b { display: none; }
+  .backupstate:is(.auth,.paused,.failed) {
+    font-size: 0; padding: 0; margin: 0 2px; width: 26px; height: 26px;
+  }
+  .backupstate:is(.auth,.paused,.failed)::before { content: "!"; font: 700 15px var(--ui); }
+  .top .tb { min-width: 32px; }
+  #btnFile { gap: 2px; }
+}
+@media (max-width: 355px) {
+  .top .tb { min-width: 30px; padding-inline: 4px; }
+  .brand svg { width: 23px; }
+  .top:has(.backupstate:not([hidden],.ok,.saving)) :is(#btnUndo,#btnRedo) { padding: 0; min-width: 26px; }
+  #btnFile svg { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .tb, .tb:hover, .tb:active { transition: none; transform: none; } }
 
 /* ------------------------------------------------------------------- layout */
 /* clipped: a tucked-away side panel sits past the right edge, and must not
@@ -360,20 +407,41 @@ button { font-family: inherit; }
   display: flex; flex-direction: column; transition: margin-left .22s ease, transform .22s ease;
 }
 body.nopal .pal { margin-left: calc(-1 * var(--palw)); }
-.ptabs {
-  display: flex; flex-wrap: wrap; gap: 3px; padding: 8px 8px 7px;
-  border-bottom: 1px solid var(--line);
+/* A pale green tool shelf on the left, a warm stone source pane on the right. */
+.pal {
+  color-scheme: light; color: var(--ink); position: relative;
+  --ink: #183e39; --ink-2: #284c46; --muted: #315c53; --faint: #4d695f;
+  --chrome: #e0ead8; --chrome-2: #c7decd; --panel: #f6f8ec; --line: #b3cabb;
+  --accent: #186359; --accent-ink: #174e45; --accent-soft: #c5e2cf;
+  --accent-2: #207665; border-right-color: #adc3b6;
 }
-.ptab {
-  border: 1px solid transparent; background: transparent; color: var(--muted);
-  border-radius: 3px; padding: 3px 6px; cursor: pointer; font-size: 11px;   /* 6px: the longer tab names ("Fractions & roots") still go four rows to the 208px rail */
-  transition: background-color .15s, color .15s, transform .15s var(--ease);
+.pal-title {
+  display: flex; align-items: center; justify-content: space-between;
+  font: 400 23px/1.15 var(--serif); padding: 12px 10px 2px;
 }
-.ptab:hover { background: var(--chrome-2); color: var(--ink-2); }
-.ptab:active { transform: scale(.94); }
-.ptab.on { background: var(--accent-ink); color: var(--on-accent); border-color: var(--accent-ink); }
+#blocks {
+  background: transparent; border: 1px solid #91b3a0; color: var(--ink);
+  font: 600 12px/1.2 var(--ui); padding: 8px; border-radius: 4px; cursor: pointer;
+}
+#blocks:hover { background: var(--chrome-2); }
+#blocks[aria-expanded=true] { background: var(--ink); color: var(--panel); }
+#symbol-tools { position: relative; margin: 9px 10px 4px; }
+#groups {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  border: none; background: #1f5953; color: #f9f5df; font: 500 12.5px/1.4 var(--ui);
+  padding: 10px; border-radius: 4px; cursor: pointer;
+}
+#groups:hover { background: #164541; }
+#groups[aria-expanded=true] svg { transform: rotate(180deg); }
+.ptabs { position: absolute; z-index: 2; top: calc(100% + 4px); left: 0; right: 0; }
+.ptab { justify-content: space-between; padding: 8px; }
+.ptab.on { font-weight: 600; color: #13574e; background: var(--accent-soft); }
+.ptab.on::after { content: "\2713"; }
+.tide { display: block; width: 100%; height: 122px; flex: none; pointer-events: none; }
+.pal:has(.blocks.on) .tide, .pal:has(.searching) .tide { display: none; }
+@media (max-height: 760px) { .tide { display: none; } }
 .pbody { flex: 1 1 auto; overflow-y: auto; padding: 8px; }
-.pgrid { display: none; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.pgrid { display: none; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
 .pgrid.on { display: grid; }
 .pgrid.blocks { grid-template-columns: 1fr; gap: 2px; }
 .pgh {
@@ -382,13 +450,13 @@ body.nopal .pal { margin-left: calc(-1 * var(--palw)); }
 }
 .pgrow { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
 .pbtn {
-  border: 1px solid var(--line); background: var(--panel); border-radius: 6px;
-  cursor: pointer; min-height: 34px; display: flex; align-items: center;
+  border: 1px solid var(--line); background: var(--panel); border-radius: 5px;
+  cursor: pointer; min-height: 42px; display: flex; align-items: center;
   justify-content: center; color: var(--ink); padding: 2px;
   transition: border-color .15s, background-color .15s, box-shadow .2s, transform .15s var(--ease);
   font-family: var(--serif);
 }
-.pbtn:hover { border-color: #8f7426; background: var(--accent-soft); transform: translateY(-1px); box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .6); }
+.pbtn:hover { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); box-shadow: 0 6px 14px -10px rgba(0, 0, 0, .6); }
 .pbtn:active { transform: translateY(1px) scale(.96); }
 .pbtn.wide { justify-content: flex-start; gap: 8px; padding: 5px 8px; font-family: var(--ui); }
 .pico { font-size: 13px; width: 17px; text-align: center; color: var(--muted); flex: 0 0 auto; }
@@ -410,12 +478,30 @@ body.nopal .pal { margin-left: calc(-1 * var(--palw)); }
 /* the stage — the only place with depth */
 .stage {
   position: relative; flex: 1 1 auto; overflow: auto; padding: 28px 28px 140px;
-  background: var(--desk);
+  background-color: #ede9df;
 }
+/* A stationary, low-contrast shoreline behind the sheet. No paper or print content. */
+@media screen and (min-width: 901px) and (forced-colors: none) and (not (prefers-contrast: more)) {
+  .stage {
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260' preserveAspectRatio='none'%3E%3Cpath fill='%23337769' opacity='.055' d='M0 72 Q150 194 310 99 T650 92 T980 130 Q1110 162 1200 45 V260 H0Z'/%3E%3Cpath fill='%23306e70' opacity='.05' d='M0 200 Q120 75 291 165 T700 171 T1020 180 Q1120 231 1200 149 V260 H0Z'/%3E%3Cpath fill='none' stroke='%23678579' stroke-opacity='.25' vector-effect='non-scaling-stroke' d='M0 135 C115 192 199 30 330 69 S600 204 799 117 S1040 31 1200 122'/%3E%3C/svg%3E"),
+      linear-gradient(#f0ebe1, #eae8de);
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: 100% min(30%, 290px), 100% 100%;
+  }
+}
+
 @media (max-width: 760px) { .stage { padding: 12px 12px 120px; } }
 
 /* source panel (right) */
 .side {
+  color-scheme: light; color: var(--ink);
+  --ink: #263b36; --ink-2: #354b44; --muted: #485b52; --faint: #516259;
+  --panel: #e7e9df; --chrome: #f4f4eb; --chrome-2: #d5e2d8;
+  --line: #b2bfb5; --line-2: #c7d1c6; --danger: #9b301d;
+  --accent: #904327; --accent-ink: #176154; --on-accent: #fffdf6;
+  --accent-soft: #cfe2d8; --accent-2: #176154;
   --sidew: clamp(300px, 24vw, 380px);
   width: var(--sidew); flex: 0 0 var(--sidew); background: var(--panel);
   border-left: 1px solid var(--line);
@@ -434,10 +520,10 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   body.nopal .pal { margin-left: 0; transform: translateX(-105%); box-shadow: none; }
   body.nopanel .side { margin-right: 0; transform: translateX(105%); box-shadow: none; }
 }
-.rtabs { display: flex; border-bottom: 1px solid var(--line); padding: 6px 8px 0; gap: 2px; }
+.rtabs { display: flex; border-bottom: 1px solid var(--line); padding: 8px 8px 0; gap: 2px; }
 .rtab {
   border: 0; background: transparent; color: var(--muted); cursor: pointer;
-  padding: 8px 12px; font-size: 12.5px; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
+  padding: 9px 10px; font: 400 16px/1.2 var(--serif); border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0;
   margin-bottom: -1px; transition: color .15s, background-color .15s, border-color .2s;
 }
 .rtab:hover { color: var(--ink); background: var(--chrome); }
@@ -458,33 +544,35 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   border-radius: 6px; padding: 3px 9px; font-size: 11.5px; cursor: pointer;
   transition: border-color .15s, color .15s, transform .15s var(--ease);
 }
-.minib:hover { border-color: #8f7426; color: var(--accent-ink); transform: translateY(-1px); }
+.minib:hover { border-color: #cc9869; color: var(--accent-ink); transform: translateY(-1px); }
+.side .minib { background: var(--chrome); }
+.side .sbtn.sbtn-main:hover { background: #104b43; border-color: #104b43; }
 .minib:active { transform: scale(.95); }
 /* The LaTeX, editable: a textarea laid exactly over the coloured text. You
    type in the textarea (its own letters are clear, its caret and selection
    show); the colours underneath follow. Both wrap at the same width — the
    same font, padding and scrollbar gutter — and scroll together (app.js). */
-.texed { position: relative; flex: 1 1 auto; min-height: 0; background: #141414; transition: box-shadow .2s ease; }
+.texed { position: relative; flex: 1 1 auto; min-height: 0; background: var(--chrome); transition: box-shadow .2s ease; }
 .texed.editing { box-shadow: inset 3px 0 0 var(--accent-2); }
 #texout, #texin {
   position: absolute; inset: 0; margin: 0; padding: 12px 14px 60px; box-sizing: border-box; border: 0;
   /* long paragraphs wrap at the pane's edge (indentation is kept) */
-  font: 12px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; letter-spacing: 0;
+  font: 12.5px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; letter-spacing: 0;
   scrollbar-gutter: stable;
 }
-#texout { overflow: hidden; pointer-events: none; color: #ddd8ce; background: transparent; }
+#texout { overflow: hidden; pointer-events: none; color: var(--ink); background: transparent; }
 #texin {
   overflow-y: auto; overflow-x: hidden; resize: none; outline: none; background: transparent;
   color: transparent; caret-color: var(--ink); -webkit-text-fill-color: transparent;
 }
-#texin::selection { background: rgba(242, 194, 48, .3); }
+#texin::selection { background: rgba(52, 128, 108, .18); }
 #texin:hover { cursor: text; }
 @media (max-width: 760px) { #texout, #texin { font-size: 16px; } }   /* no zoom on focus */
-#texout .k { color: var(--accent); }
-#texout .e { color: #7fcfb6; }
-#texout .n { color: #7fcfb6; text-decoration: none; }
-#texout .b { color: #9a968e; }
-#texout .c { color: #8f8b83; }
+#texout .k { color: #00665a; }
+#texout .e { color: #994022; }
+#texout .n { color: #714c20; text-decoration: none; }
+#texout .b { color: #50685e; }
+#texout .c { color: #56685f; }
 
 /* outline */
 #outline { padding: 10px; }
@@ -512,16 +600,16 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   border: 1px solid var(--line); border-radius: 5px; background: var(--panel); color: var(--ink);
 }
 .sf select, .sf input[type=text] { transition: border-color .15s, box-shadow .15s; }
-.sf select:hover, .sf input[type=text]:hover { border-color: #57554f; }
-.sf select:focus, .sf input[type=text]:focus { border-color: var(--accent-2); outline: none; box-shadow: 0 0 0 3px rgba(242, 194, 48, .2); }
+.sf select:hover, .sf input[type=text]:hover { border-color: #567982; }
+.sf select:focus, .sf input[type=text]:focus { border-color: var(--accent-2); outline: none; box-shadow: 0 0 0 3px rgba(255, 182, 119, .2); }
 .sf input[type=checkbox] { width: 15px; height: 15px; margin: 0; accent-color: var(--accent-2); cursor: pointer; }
 .sfpre {
   display: block; width: 100%; box-sizing: border-box; margin: 8px 0 2px; padding: 6px 8px; resize: vertical;
   font: 12px/1.45 Consolas, "Cascadia Mono", monospace; color: var(--ink); background: var(--panel);
   border: 1px solid var(--line); border-radius: 5px; transition: border-color .15s, box-shadow .15s;
 }
-.sfpre:hover { border-color: #57554f; }
-.sfpre:focus { border-color: var(--accent-2); outline: none; box-shadow: 0 0 0 3px rgba(242, 194, 48, .2); }
+.sfpre:hover { border-color: #567982; }
+.sfpre:focus { border-color: var(--accent-2); outline: none; box-shadow: 0 0 0 3px rgba(255, 182, 119, .2); }
 @media (max-width: 760px) { .sfpre { font-size: 16px; } }
 .shint { font-size: 11px; line-height: 1.5; color: var(--muted); margin: 2px 0 4px; }
 .sfz { display: flex; align-items: center; gap: 8px; }
@@ -532,17 +620,17 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   -webkit-appearance: none; appearance: none; height: 18px; margin: 0; background: transparent; cursor: pointer;
 }
 .pt-figctl input[type=range]::-webkit-slider-runnable-track, .sfz input[type=range]::-webkit-slider-runnable-track {
-  height: 4px; border-radius: 2px; background: #3a3935;
+  height: 4px; border-radius: 2px; background: #304e58;
 }
-.pt-figctl input[type=range]::-moz-range-track, .sfz input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #3a3935; }
-.pt-figctl input[type=range]::-moz-range-progress, .sfz input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: #f2c230; }
+.pt-figctl input[type=range]::-moz-range-track, .sfz input[type=range]::-moz-range-track { height: 4px; border-radius: 2px; background: #304e58; }
+.pt-figctl input[type=range]::-moz-range-progress, .sfz input[type=range]::-moz-range-progress { height: 4px; border-radius: 2px; background: #ffb677; }
 .pt-figctl input[type=range]::-webkit-slider-thumb, .sfz input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%;
-  background: #f2c230; border: 2px solid #1a1a1a; box-shadow: 0 0 0 1px #f2c230, 0 2px 4px rgba(0, 0, 0, .3);
+  background: #ffb677; border: 2px solid #193944; box-shadow: 0 0 0 1px #ffb677, 0 2px 4px rgba(0, 0, 0, .3);
   transition: transform .15s var(--ease);
 }
 .pt-figctl input[type=range]::-moz-range-thumb, .sfz input[type=range]::-moz-range-thumb {
-  width: 12px; height: 12px; border-radius: 50%; background: #f2c230; border: 2px solid #1a1a1a; box-shadow: 0 0 0 1px #f2c230;
+  width: 12px; height: 12px; border-radius: 50%; background: #ffb677; border: 2px solid #193944; box-shadow: 0 0 0 1px #ffb677;
 }
 .pt-figctl input[type=range]:hover::-webkit-slider-thumb, .sfz input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.15); }
 .pt-figctl input[type=range]:active::-webkit-slider-thumb, .sfz input[type=range]:active::-webkit-slider-thumb { transform: scale(.95); }
@@ -567,7 +655,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 .blk:hover > .gutter .g-more, .blk:focus-within > .gutter .g-more {
   background: var(--panel); box-shadow: 0 0 0 1px var(--line), 0 2px 5px -3px rgba(0, 0, 0, .3);
 }
-.blk:hover > .gutter .g-more:hover { background: var(--accent-soft); color: var(--accent-ink); box-shadow: 0 0 0 1px #8f7426; }
+.blk:hover > .gutter .g-more:hover { background: var(--accent-soft); color: var(--accent-ink); box-shadow: 0 0 0 1px #cc9869; }
 /* every button gives a little when pressed, as the toolbar's do */
 .g-btn, .popitem, .sbtn, .dlg-btn, .helpclose, .seltools button, .kb-add, .kb-reset, .kb-x, .kb-rm, .cp-row, .docdel {
   transition: background-color .15s, color .15s, border-color .15s, transform .12s var(--ease);
@@ -587,7 +675,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   border-radius: 10px;
   box-shadow: 0 12px 34px -10px rgba(0, 0, 0, .26), 0 1px 3px rgba(0, 0, 0, .10);
   padding: 6px; width: 280px; max-height: 380px; overflow: auto; overscroll-behavior: contain;
-  scrollbar-width: thin; scrollbar-color: #57554f transparent;
+  scrollbar-width: thin; scrollbar-color: #567982 transparent;
 }
 .popmenu.small { width: 226px; }
 /* cross-references and citations: room for an author list or a caption */
@@ -615,7 +703,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   transition: background-color .15s, color .15s, border-color .15s, transform .12s var(--ease);
 }
 .pt-fnok { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
-.pt-fnok:hover { background: #ffd75a; }
+.pt-fnok:hover { background: #ffd2a6; }
 .pt-fndel:hover { background: #3a1d17; border-color: #7a3626; color: var(--danger); }
 .pt-fnok:active, .pt-fndel:active { transform: scale(.94); transition-duration: .06s; }
 .popsearch {
@@ -644,7 +732,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 .popnone { padding: 8px 10px 12px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 
 /* Open: the documents kept here */
-.popmenu.docmenu { width: 340px; max-height: 460px; }
+.popmenu.docmenu { width: min(340px, calc(100vw - 20px)); max-height: min(460px, calc(100vh - 68px)); }
 .docrow { display: flex; align-items: center; border-radius: 6px; }
 .docrow:hover { background: var(--chrome); }
 .docrow.on .doct::after { content: "  ●"; color: var(--accent-2); font-size: 9px; vertical-align: 2px; }
@@ -670,7 +758,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 /* selection format bar */
 .seltools {
   position: absolute; z-index: 80; display: none; gap: 1px; padding: 3px;
-  background: #262523; border-radius: 8px;
+  background: #25434e; border-radius: 8px;
   box-shadow: 0 0 0 1px rgba(243, 239, 230, .1), 0 8px 24px -6px rgba(0, 0, 0, .38);
 }
 .seltools.on { display: flex; }
@@ -702,12 +790,12 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   display: flex; align-items: center; gap: 8px; padding: 9px 12px;
   border-bottom: 1px solid var(--line); flex: 0 0 auto;
 }
-.pdftitle { font-size: 13px; font-weight: 600; color: var(--ink); }
+.pdftitle { font: 400 18px/1.2 var(--serif); color: var(--ink); }
 .pdfstat {
   font-size: 11.5px; color: var(--muted); margin-left: auto;
   font-variant-numeric: tabular-nums;
 }
-.pdfbody { flex: 1 1 auto; min-height: 0; background: #0e0e0e; display: flex; }
+.pdfbody { flex: 1 1 auto; min-height: 0; background: var(--desk); display: flex; }
 .pdf-frame { flex: 1 1 auto; border: 0; width: 100%; height: 100%; }
 .pdf-wait {
   margin: auto; color: var(--muted); font-size: 13px; padding: 30px;
@@ -751,16 +839,16 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
   border-radius: 7px; padding: 7px 14px; font-size: 12.5px; cursor: pointer;
 }
-.dlg-btn:hover { border-color: #57554f; color: var(--ink); }
+.dlg-btn:hover { border-color: #567982; color: var(--ink); }
 .dlg-btn.primary {
   background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); font-weight: 500;
 }
-.dlg-btn.primary:hover { background: #ffd75a; border-color: #ffd75a; color: var(--on-accent); }
+.dlg-btn.primary:hover { background: #ffd2a6; border-color: #ffd2a6; color: var(--on-accent); }
 
 /* toast */
 .toast {
   position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 12px);
-  background: #2a2927; color: #f3efe6; border: 1px solid #3f3d39; padding: 9px 15px; border-radius: 8px;
+  background: #254a53; color: #f3f1e6; border: 1px solid #43616a; padding: 9px 15px; border-radius: 8px;
   font-size: 12.5px; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .4);
   width: max-content; box-sizing: border-box;
   opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
@@ -819,7 +907,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   background: linear-gradient(to bottom, transparent, var(--panel) 30px);
 }
 .helpclose::after { z-index: -1; inset: 0; border-radius: inherit; background: var(--accent-ink); }
-.helpclose:hover::after { background: #ffd75a; }
+.helpclose:hover::after { background: #ffd2a6; }
 .helpclose::after { transition: background-color .15s, transform .12s var(--ease); }
 .helpclose:active::after { transform: scale(.94); transition-duration: .06s; }
 .helpclose:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -834,15 +922,15 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   border: 1px solid var(--line); background: var(--panel); color: var(--ink-2);
   border-radius: 7px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; margin: 6px 0 4px;
 }
-.sbtn:hover { border-color: #57554f; color: var(--ink); }
+.sbtn:hover { border-color: #567982; color: var(--ink); }
 .sbtn.sbtn-main { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); font-weight: 500; }
-.sbtn.sbtn-main:hover { background: #ffd75a; border-color: #ffd75a; color: var(--on-accent); }
+.sbtn.sbtn-main:hover { background: #ffd2a6; border-color: #ffd2a6; color: var(--on-accent); }
 /* Document → Keep a copy */
 .bkbox .sbtn { display: block; }
 .bkbox .bkrow { display: flex; flex-wrap: wrap; gap: 6px; }
 .bkbox .bkrow .sbtn { display: inline-block; }
 .bkline { font-size: 12px; line-height: 1.5; color: var(--ink-2); margin: 2px 0 4px; padding-left: 10px; border-left: 2px solid var(--accent-2); }
-.bkline.paused, .bkline.auth { border-left-color: #8f7426; }
+.bkline.paused, .bkline.auth { border-left-color: #cc9869; }
 .bkline.failed { border-left-color: var(--danger); color: var(--danger); }
 /* the restore dialog's list */
 .restorelist { max-height: 44vh; overflow-y: auto; margin: 4px 0 8px; border: 1px solid var(--line-2); border-radius: 8px; }
@@ -914,7 +1002,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 }
 .kb-rm:hover { color: var(--danger); background: #3a1d17; }
 .kb-add, .kb-reset {
-  width: 24px; height: 22px; border: 1px dashed #57554f; background: transparent; border-radius: 5px;
+  width: 24px; height: 22px; border: 1px dashed #567982; background: transparent; border-radius: 5px;
   color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; padding: 0;
 }
 .kb-reset { border-style: solid; border-color: transparent; font-size: 13px; }
@@ -994,7 +1082,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 /* ------------------------------------------------------------------- print */
 @media print {
   body { overflow: visible; background: #fff; }
-  .top, .pal, .side, .seltools, .toast, .help, .gutter, #guides,
+  .top, #files, .savebar, .pal, .side, .seltools, .toast, .help, .gutter, #guides,
   .pt-addauth, .pt-tailadd, .pt-bibadd, .pt-figctl, .pt-tabctl, .pt-codebar,
   .pt-rawl, .pt-bibx, .pt-xauth, .pt-bibkey { display: none !important; }
   .wrap { display: block; height: auto; }
@@ -1002,7 +1090,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   /* The page margin is padding on the sheet, not an @page margin: with a
      zero @page margin the browser has nowhere to draw its URL-and-date header,
      so the print comes out clean. */
-  .paper {
+  .stage > .paper {
     width: auto; max-width: none; min-height: 0 !important; box-shadow: none; margin: 0;
     border-radius: 0; font-size: 11pt;
     padding: var(--print-pad, 2.5cm) !important;
@@ -1055,19 +1143,19 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 .st-btn:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(243, 239, 230, .22), 0 10px 22px -14px rgba(0, 0, 0, .45); }
 .st-btn:active { transform: translateY(1px) scale(.97); transition-duration: .06s; }
 .st-btn.primary { background: var(--accent-ink); color: var(--on-accent); padding: 0 22px; box-shadow: 0 1px 0 rgba(255, 255, 255, .15) inset, 0 8px 18px -10px rgba(0, 0, 0, .8); }
-.st-btn.primary:hover { background: #ffd75a; color: var(--on-accent); box-shadow: 0 1px 0 rgba(255, 255, 255, .15) inset, 0 14px 24px -12px rgba(0, 0, 0, .9); }
+.st-btn.primary:hover { background: #ffd2a6; color: var(--on-accent); box-shadow: 0 1px 0 rgba(255, 255, 255, .15) inset, 0 14px 24px -12px rgba(0, 0, 0, .9); }
 .st-body { flex: 1; display: flex; min-height: 0; }
 .st-stage { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--desk); }
 .st-panel {
   width: 392px; flex: 0 0 auto; overflow: auto; overscroll-behavior: contain; background: var(--panel);
-  border-left: 1px solid var(--line); padding: 2px 20px 48px; scrollbar-width: thin; scrollbar-color: #57554f transparent;
+  border-left: 1px solid var(--line); padding: 2px 20px 48px; scrollbar-width: thin; scrollbar-color: #567982 transparent;
 }
 
 /* the drawing, as large as the window allows: a sheet lying on the desk */
 .st-view {
   flex: 1; min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 28px; overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 40%, #1f1e1c 0%, var(--desk) 70%);
+  background: radial-gradient(120% 90% at 50% 40%, #244e54 0%, var(--desk) 70%);
 }
 .st-paper {
   background: #fffefb; color: #14100c; font-family: var(--serif); font-size: 15px; line-height: 1.4;
@@ -1172,12 +1260,12 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 .st-c { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .st-to { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .st-in, .st-sel {
-  height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #111111;
+  height: 34px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #112b36;
   font: 13px var(--ui); color: var(--ink); min-width: 0;
   transition: border-color .15s ease, box-shadow .2s ease, background-color .15s ease;
 }
-.st-in:hover, .st-sel:hover { border-color: #57554f; }
-.st-in:focus, .st-sel:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(242, 194, 48, .2); }
+.st-in:hover, .st-sel:hover { border-color: #567982; }
+.st-in:focus, .st-sel:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 182, 119, .2); }
 .st-in::placeholder { color: var(--faint); }
 .st-in.wide { flex: 1; width: 100%; }
 .st-in.grow { flex: 1 1 140px; }
@@ -1212,7 +1300,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 }
 .st-seg button:hover { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
 .st-seg button:active { transform: scale(.95); transition-duration: .06s; }
-.st-seg button.on { background: var(--night); color: #111111; font-weight: 600; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6); }
+.st-seg button.on { background: var(--night); color: #112b36; font-weight: 600; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6); }
 .st-seg button:focus-visible { outline-offset: 1px; }
 
 /* the chart-type picker: eight kinds, four to a row, icon over word */
@@ -1224,20 +1312,20 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 .st-seg-i { font: 18px/1 var(--serif); color: var(--accent); transition: transform .3s var(--spring, cubic-bezier(.3, 1.4, .5, 1)); }
 .st-seg-t { font-size: 11.5px; }
 .st-seg.many button:hover .st-seg-i { transform: translateY(-2px) scale(1.12); }
-.st-seg.many button.on .st-seg-i { color: #7a5900; }
+.st-seg.many button.on .st-seg-i { color: #176157; }
 
 /* switch */
 .st-tog { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; font-size: 13px; color: var(--ink); user-select: none; position: relative; }
 .st-tog input { position: absolute; opacity: 0; pointer-events: none; }
 .st-tog-k {
-  position: relative; width: 32px; height: 19px; border-radius: 10px; background: #3a3935; flex: 0 0 auto;
+  position: relative; width: 32px; height: 19px; border-radius: 10px; background: #304e58; flex: 0 0 auto;
   transition: background-color .2s ease;
 }
 .st-tog-k::after {
   content: ""; position: absolute; top: 2px; left: 2px; width: 15px; height: 15px; border-radius: 50%;
   background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1);
 }
-.st-tog:hover .st-tog-k { background: #57554f; }
+.st-tog:hover .st-tog-k { background: #567982; }
 .st-tog input:checked + .st-tog-k { background: var(--accent-ink); }
 .st-tog input:checked + .st-tog-k::after { transform: translateX(13px); }
 .st-tog:active .st-tog-k::after { width: 18px; }
@@ -1260,21 +1348,21 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   box-shadow: 0 0 0 1px var(--line); font: 12.5px var(--ui); color: var(--ink-2); cursor: pointer; white-space: nowrap;
   transition: transform .18s var(--ease), box-shadow .2s ease, background-color .2s ease, color .2s ease;
 }
-.st-b:hover { transform: translateY(-1px); background: var(--accent-soft); color: var(--accent-ink); box-shadow: 0 0 0 1px #8f7426, 0 6px 14px -10px rgba(0, 0, 0, .6); }
+.st-b:hover { transform: translateY(-1px); background: var(--accent-soft); color: var(--accent-ink); box-shadow: 0 0 0 1px #cc9869, 0 6px 14px -10px rgba(0, 0, 0, .6); }
 .st-b:active { transform: translateY(1px) scale(.96); transition-duration: .06s; }
 .st-b.ico { width: 32px; padding: 0; font-size: 14px; }
 .st-b.danger:hover { color: var(--danger); background: #3a1d17; box-shadow: 0 0 0 1px #7a3626, 0 6px 14px -10px rgba(168, 37, 13, .5); }
-.st-b.wide { width: 100%; margin-top: 4px; background: transparent; box-shadow: none; border: 1px dashed #57554f; }
-.st-b.wide:hover { border-color: #8f7426; background: var(--accent-soft); box-shadow: none; }
-.st-b.accent { background: var(--accent-soft); box-shadow: 0 0 0 1px #8f7426; color: var(--accent-ink); font-weight: 600; }
+.st-b.wide { width: 100%; margin-top: 4px; background: transparent; box-shadow: none; border: 1px dashed #567982; }
+.st-b.wide:hover { border-color: #cc9869; background: var(--accent-soft); box-shadow: none; }
+.st-b.accent { background: var(--accent-soft); box-shadow: 0 0 0 1px #cc9869; color: var(--accent-ink); font-weight: 600; }
 
 /* a series, curve or slice card */
 .st-card-s {
-  border: 1px solid var(--line); border-radius: 11px; padding: 9px; margin: 8px 0; background: #161616;
+  border: 1px solid var(--line); border-radius: 11px; padding: 9px; margin: 8px 0; background: #14323e;
   transition: border-color .2s ease, box-shadow .25s ease, background-color .2s ease;
 }
-.st-card-s:hover { border-color: #57554f; box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .4); }
-.st-card-s:focus-within { border-color: #8f7426; background: #1f1d16; }
+.st-card-s:hover { border-color: #567982; box-shadow: 0 8px 18px -14px rgba(0, 0, 0, .4); }
+.st-card-s:focus-within { border-color: #cc9869; background: #1f1d16; }
 .st-card-s.off { background: transparent; border-style: dashed; box-shadow: none; }
 .st-card-s.off .st-tog-t { color: var(--muted); }
 .st-cs-top { display: flex; align-items: center; gap: 7px; }
@@ -1308,7 +1396,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   box-shadow: 0 0 0 1px var(--line); margin-bottom: 16px;
   transition: transform .2s cubic-bezier(.3, 1.4, .5, 1), box-shadow .2s ease;
 }
-.st-cmap-o:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #57554f, 0 8px 14px -10px rgba(0, 0, 0, .5); }
+.st-cmap-o:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px #567982, 0 8px 14px -10px rgba(0, 0, 0, .5); }
 .st-cmap-o:active { transform: scale(.96); }
 .st-cmap-o.on { box-shadow: 0 0 0 2px var(--accent-ink); }
 .st-cmap-t {
@@ -1344,7 +1432,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 /* an empty field shows its hint, not the slot box beside it */
 .st-mf.empty .mph { display: none; }
 .st-mf.empty:focus .mph, .st-mf.empty.mf-on .mph { display: inline-block; }
-.st-mf:focus, .st-mf:focus-within, .st-mf.mf-on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(242, 194, 48, .2); outline: none; background: #fffdf8; }
+.st-mf:focus, .st-mf:focus-within, .st-mf.mf-on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 182, 119, .2); outline: none; background: #fffdf8; }
 .st-mf.empty::before { content: attr(data-ph); font: 13px var(--ui); color: #5c5850; pointer-events: none; white-space: nowrap; }
 .st-mf.empty:focus::before, .st-mf.empty.mf-on::before { content: none; }
 .st-mf.bad { border-color: #b3321a; background: #f6e3dc; box-shadow: 0 0 0 3px rgba(255, 138, 112, .18); }
@@ -1359,7 +1447,7 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
   background: var(--chrome); box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); font: 13.5px/1 var(--serif);
   transition: background-color .15s ease, transform .18s var(--ease), box-shadow .2s ease, color .15s ease;
 }
-.st-mfk:hover { background: var(--accent-soft); color: var(--accent-ink); transform: translateY(-1px); box-shadow: inset 0 0 0 1px #8f7426, 0 6px 12px -9px rgba(0, 0, 0, .6); }
+.st-mfk:hover { background: var(--accent-soft); color: var(--accent-ink); transform: translateY(-1px); box-shadow: inset 0 0 0 1px #cc9869, 0 6px 12px -9px rgba(0, 0, 0, .6); }
 .st-mfk:active { transform: scale(.92); transition-duration: .06s; }
 
 /* trendline: its equation and fit, in a small recessed card */
@@ -1479,13 +1567,31 @@ body.nopanel .side { margin-right: calc(-1 * var(--sidew)); }
 .texstat.hasnotes:hover, .texstat.hasnotes:focus-visible { color: var(--accent, #8b5a00); }
 /* the symbol panel's search: every group at once */
 .psearch {
-  margin: 8px 8px 0; padding: 5px 9px; font: inherit; font-size: 12px;
-  border: 1px solid var(--line); border-radius: 7px; background: var(--panel); color: var(--ink-2);
+  margin: 10px 10px 0; padding: 8px 9px; font: inherit; font-size: 12px;
+  border: 1px solid var(--line); border-radius: 3px; background: var(--panel); color: var(--ink-2);
   outline: none; transition: border-color .15s, box-shadow .15s;
 }
-.psearch:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(242, 194, 48, .15); }
+.psearch:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(255, 182, 119, .15); }
 .pbody.searching .pgrid { display: none; }
 .pbody.searching .pgrid.psres { display: grid; }
+
+@media screen {
+  .stage > .paper {
+    caret-color: #b94f20;
+    box-shadow: 0 1px 3px #263d3321, 0 10px 30px -12px #263d332b;
+  }
+  .stage > .paper [data-ph]:empty::before { color: #657774; }
+  .stage > .paper ::selection { background: #cde6da; color: #142d30; }
+  .psearch::placeholder { color: var(--faint); }
+  .psearch:focus { box-shadow: 0 0 0 3px #13725e24; }
+  .pbody, .stage { scrollbar-color: #8ea59a transparent; }
+  .stage { color-scheme: light; }
+  .rpane, #texin { scrollbar-color: #889d90 var(--chrome); }
+  @media (max-height: 600px) {
+    .pal-title { padding-top: 4px; font-size: 19px; }
+    .ptab { padding-block: 3px; }
+  }
+}
 </style>
 <style>
 /* css/paper.css */
@@ -2364,42 +2470,58 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
 <body>
 
 <header class="top">
-  <a class="brand" href="./" title="PaperTeX home — templates, about, privacy"><img src="data:image/png;base64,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" alt="" width="26" height="26"><b>PaperTeX</b><i>write on the paper</i></a>
+  <a class="brand" aria-label="PaperTeX home" href="./" title="PaperTeX home — templates, about, privacy"><svg aria-hidden="true" viewBox="0 0 36 32" width="34" height="32">
+    <path d="M2 24C11 26 13 2 23 5S16 29 12 26C8 23 26 10 34 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="23" cy="5" r="3.6" fill="#c6542b" stroke="#faf8f0" stroke-width="1.2"/>
+  </svg><b>PaperTeX</b></a>
   <span class="savestate" id="saveState" role="status" aria-live="polite"></span>
   <!-- the lasting copy (js/backup.js): shown only while a backup is turned on -->
   <button class="backupstate" id="backupState" hidden></button>
 
-  <button class="tb" id="btnNew" title="New document"><span class="k">🗎</span>New</button>
-  <button class="tb" id="btnOpen" title="Open a saved PaperTeX project">Open</button>
-  <button class="tb" id="btnSave" title="Save the project so you can keep editing later">Save</button>
-
+  <button class="tb" id="btnFile" aria-expanded="false" aria-controls="files">File <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
   <span class="tsep"></span>
-  <button class="tb" id="btnUndo" title="Undo (Ctrl+Z)"><span class="k">↶</span></button>
-  <button class="tb" id="btnRedo" title="Redo (Ctrl+Shift+Z)"><span class="k">↷</span></button>
-
-  <span class="tsep"></span>
-  <button class="tb" id="btnPal" title="Show or hide the symbol palette"><span class="k">▤</span></button>
-  <button class="tb" id="btnPanel" title="Show or hide the LaTeX panel"><span class="k">▥</span></button>
-
+  <button class="tb" id="btnUndo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4 2 9l5 5M3 9h9a5 5 0 0 1 5 5v2"/></svg></button>
+  <button class="tb" id="btnRedo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4l5 5-5 5M17 9H8a5 5 0 0 0-5 5v2"/></svg></button>
   <span class="spacer"></span>
-  <button class="tb ghost" id="btnPalette" title="Search every command, block and symbol">⌕ Commands</button>
-  <button class="tb ghost" id="btnHelp" title="Keyboard shortcuts and tips">? Shortcuts</button>
-  <button class="tb ghost" id="btnPrint" title="Print the page as it looks here — a quick copy. Make PDF makes the real typeset PDF.">Quick print</button>
-  <button class="tb ghost" id="btnCopy" title="Copy the generated LaTeX">Copy LaTeX</button>
-  <button class="tb ghost" id="btnTex" title="Download the .tex file (Ctrl+S)">Download .tex</button>
-  <!-- on a phone the buttons above fold into this menu (css/app.css shows it) -->
-  <button class="tb ghost tb-more" id="btnMore" title="More: commands, print, copy, export, panels" aria-haspopup="menu" aria-expanded="false">⋯</button>
-  <button class="tb primary" id="btnCompile" title="Typeset the document with LaTeX into the finished PDF, here in your browser">Make PDF</button>
+  <button class="tb ghost" id="btnPalette" aria-label="Commands" title="Search every command, block and symbol"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0ZM13 13l4.5 4.5"/></svg><span>Commands</span><kbd aria-hidden="true" id="commandKey"></kbd></button>
+  <span class="spacer"></span>
+  <button class="tb" id="btnPal" aria-label="Symbols" aria-controls="symbols" title="Show or hide the symbol palette"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 3h16v14H2zM8 3v14M5 6v8"/></svg><span>Symbols</span></button>
+  <button class="tb" id="btnPanel" aria-label="LaTeX" aria-controls="source" title="Show or hide the LaTeX panel"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 3h16v14H2zM12 3v14M15 6v8"/></svg><span>LaTeX</span></button>
+  <button class="tb primary" id="btnCompile" title="Typeset the document with LaTeX into the finished PDF, here in your browser"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 11h6M7 14h4"/></svg>Make PDF</button>
 </header>
+<div id="files" class="tool-sheet" hidden role="group" aria-label="File and tools">
+  <button class="file-action" id="btnNew" aria-label="New document" title="New document"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>New document</button>
+  <button class="file-action" id="btnOpen" title="Open a saved PaperTeX project"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 15V4h6l2 2h7v3M2 16l2-7h14l-2 7z"/></svg>Open project</button>
+  <button class="file-action" id="btnSave" title="Save the project so you can keep editing later"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3h11l3 3v11H3zM6 3v5h7V3M6 17v-6h8v6"/></svg>Save project</button>
+  <hr>
+  <button class="file-action" id="btnCopy" title="Copy the generated LaTeX"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 7h10v10H7zM4 13H3V3h10v1"/></svg>Copy LaTeX</button>
+  <button class="file-action" id="btnTex" title="Download the .tex file (Ctrl+S)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download .tex</button>
+  <button class="file-action" id="btnPrint" title="Print the page as it looks here — a quick copy. Make PDF makes the real typeset PDF."><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 6V2h10v4M5 14H2V6h16v8h-3M5 11h10v7H5z"/></svg>Quick print</button>
+  <hr>
+  <button class="file-action" id="findTools"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0ZM13 13l4.5 4.5"/></svg>Commands</button>
+  <button class="file-action" id="btnHelp" title="Keyboard shortcuts and tips"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 4h18v12H1zM5 8h.1M8 8h.1M11 8h.1M14 8h.1M6 12h8"/></svg>Shortcuts and tips</button>
+</div>
 <!-- saving problems, backup reminders: shown by app.js, never silently -->
 <div class="savebar" id="savebar" role="alert"></div>
 
 <div class="wrap">
 
   <!-- symbol + block palette -->
-  <aside class="pal">
-    <div class="ptabs" id="ptabs"></div>
+  <aside id="symbols" class="pal" aria-label="Symbols and blocks">
+    <div class="pal-title">Toolbox<button id="blocks" aria-controls="pg0" aria-expanded="false" title="Insert a table, chart, equation or other block">+ Insert</button></div>
+    <div id="symbol-tools">
+      <button id="groups" aria-expanded="false" aria-controls="ptabs"><span></span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+      <div class="ptabs tool-sheet" id="ptabs" hidden></div>
+    </div>
     <div class="pbody" id="pbody"></div>
+    <svg class="tide" viewBox="0 0 240 132" aria-hidden="true" preserveAspectRatio="none">
+      <path fill="#c5ddc3" d="M0 41 Q60 96 120 54 T240 33V132H0Z"/>
+      <path fill="#93c4af" d="M0 74 C72 128 130 6 240 74V132H0Z"/>
+      <path fill="#4c9b91" d="M0 60 C95 27 130 150 240 73V132H0Z"/>
+      <path fill="#256e70" d="M0 91 Q50 127 120 92T240 103V132H0Z"/>
+      <path fill="none" stroke="#b94b28" stroke-width="2" d="M0 42 C80 141 122 -44 240 62"/>
+      <circle cx="80" cy="63.9" r="4" fill="#f8f6e9" stroke="#b94b28" stroke-width="2"/>
+    </svg>
   </aside>
 
   <!-- the paper -->
@@ -2409,7 +2531,7 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
   </main>
 
   <!-- LaTeX / outline / settings -->
-  <aside class="side">
+  <aside id="source" class="side" aria-label="Source and document settings">
     <div class="rtabs">
       <button class="rtab on" data-pane="pane-tex">LaTeX</button>
       <button class="rtab" data-pane="pane-outline">Outline</button>
@@ -17764,6 +17886,11 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
     var tabs = $('#ptabs'), body = $('#pbody');
     tabs.textContent = ''; body.textContent = '';
     var groups = [{ name: 'Insert', blocks: true }].concat(PT.symbols.groups);
+    var lastGroup = 1, blocks = $('#blocks');
+    blocks.onmousedown = function (e) { e.preventDefault(); };
+    blocks.onclick = function () {
+      tabs.children[blocks.getAttribute('aria-expanded') === 'true' ? lastGroup : 0].click();
+    };
 
     /* search every group at once: "infinity", "union", "alpha", "≤" — the
        formula being written stays open while you type here */
@@ -17774,7 +17901,7 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
       sbox.type = 'search';
       sbox.placeholder = 'Find a symbol…';
       sbox.setAttribute('aria-label', 'Find a symbol');
-      tabs.parentNode.insertBefore(sbox, tabs);
+      $('.pal').insertBefore(sbox, $('#symbol-tools'));
     }
     sbox.value = '';
     var symTarget = null;
@@ -17820,11 +17947,20 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
       /* switching tabs leaves the caret in the formula or text it was in */
       t.onmousedown = function (e) { e.preventDefault(); };
       t.onclick = function () {
+        sbox.value = '';
+        found();
         $$('.ptab').forEach(function (x) { x.classList.remove('on'); });
         $$('.pgrid').forEach(function (x) { x.classList.remove('on'); });
         t.classList.add('on');
         $('#pg' + gi).classList.add('on');
+        if (gi) lastGroup = gi;
+        blocks.setAttribute('aria-expanded', String(!!g.blocks));
+        blocks.textContent = g.blocks ? 'Symbols' : '+ Insert';
+        blocks.title = g.blocks ? 'Return to symbols' : 'Insert a table, chart, equation or other block';
+        $('#groups span').textContent = g.blocks ? 'Choose symbols' : g.name;
+        body.scrollTop = 0;
       };
+      if (g.blocks) t.hidden = true;
       tabs.appendChild(t);
 
       var grid = h('div', 'pgrid' + (g.blocks ? ' blocks' : ''));
@@ -17856,7 +17992,7 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
         });
       }
       body.appendChild(grid);
-      if (gi === 1) { t.classList.add('on'); grid.classList.add('on'); }
+      if (gi === 1) t.click();
     });
   }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
@@ -18495,6 +18631,8 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
        sideways to show it, with no scroll bar to come back by */
     if ($('.pal')) $('.pal').inert = body.classList.contains('nopal');
     if ($('.side')) $('.side').inert = body.classList.contains('nopanel');
+    $('#btnPal').setAttribute('aria-expanded', String(!body.classList.contains('nopal')));
+    $('#btnPanel').setAttribute('aria-expanded', String(!body.classList.contains('nopanel')));
     if (state.zoomManual || !state.editor) return;
     /* an open chart editor or a formula being written would be torn down
        by redrawing the page under it: refit once it is done */
@@ -19140,6 +19278,7 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
     btnCopy: 'doc.copy', btnPal: 'view.palette', btnPanel: 'view.panel', btnHelp: 'view.help'
   };
   function showKeys() {
+    $('#commandKey').textContent = K.first('view.palette.cmd') || '';
     Object.keys(TITLED).forEach(function (bid) {
       var b = document.getElementById(bid);
       if (!b) return;
@@ -19254,50 +19393,50 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
     }, 0);
   }
 
-  /* ⋯ on a phone: the toolbar buttons there is no room for, as a menu.
-     Each entry presses the real button, so it does exactly what that does. */
-  var MORE = [
-    ['btnPalette', '⌕', 'Commands', 'Search every command, block and symbol'],
-    ['btnHelp', '?', 'Shortcuts and tips', ''],
-    ['btnPrint', '⎙', 'Quick print', 'The page as it looks here — a quick copy'],
-    ['btnCopy', '⧉', 'Copy LaTeX', ''],
-    ['btnTex', '⤓', 'Download .tex', ''],
-    ['btnPal', '▤', 'Symbol palette', 'Show or hide'],
-    ['btnPanel', '▥', 'LaTeX panel', 'Show or hide']
-  ];
-  function moreMenu(anchor) {
-    D.closeAllPop();
-    var m = h('div', 'popmenu moremenu');
-    m.setAttribute('role', 'menu');
-    MORE.forEach(function (it) {
-      var src = $('#' + it[0]);
-      if (!src) return;
-      var b = h('button', 'popitem');
-      b.setAttribute('role', 'menuitem');
-      b.appendChild(h('span', 'popico', it[1]));
-      var tx = h('span', 'poptx');
-      tx.appendChild(h('span', 'popname', it[2]));
-      if (it[3]) tx.appendChild(h('span', 'popdesc', it[3]));
-      b.appendChild(tx);
-      b.onclick = function () { D.closeAllPop(); anchor.setAttribute('aria-expanded', 'false'); src.click(); };
-      m.appendChild(b);
+  // Disclosures use the original action buttons so keyboard and desktop
+  // commands still hit the same handlers. Keep the math caret on pointer use.
+  function disclosure(trigger, box, keepCaret) {
+    function close(restore) {
+      box.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restore) trigger.focus({ preventScroll: true });
+    }
+    function choices() {
+      return Array.from(box.querySelectorAll('button')).filter(function (b) { return b.offsetWidth && !b.disabled; });
+    }
+    if (keepCaret) trigger.onmousedown = function (e) { e.preventDefault(); };
+    trigger.onclick = function (e) {
+      if (!box.hidden) { close(false); return; }
+      D.closeAllPop();
+      box.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      var r = trigger.getBoundingClientRect();
+      if (!keepCaret) box.style.left = Math.max(8, Math.min(r.left, innerWidth - box.offsetWidth - 8)) + 'px';
+      box.style.maxHeight = Math.max(80, innerHeight - r.bottom - 18) + 'px';
+      if (!keepCaret || !e.detail) (box.querySelector('.on:not([hidden])') || choices()[0]).focus();
+    };
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('button')) close(box.contains(document.activeElement));
+    }, true);
+    box.addEventListener('keydown', function (e) {
+      if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var items = choices(), i = items.indexOf(document.activeElement);
+      var next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
     });
-    document.body.appendChild(m);
-    anchor.setAttribute('aria-expanded', 'true');
-    var r = anchor.getBoundingClientRect();
-    m.style.left = Math.max(8, Math.min(window.innerWidth - m.offsetWidth - 8, r.right - m.offsetWidth) + window.scrollX) + 'px';
-    m.style.top = (r.bottom + window.scrollY + 6) + 'px';
-    var first = m.querySelector('.popitem');
-    if (first) first.focus();
-    setTimeout(function () {
-      document.addEventListener('mousedown', function off(ev) {
-        if (!m.isConnected) { document.removeEventListener('mousedown', off, true); return; }
-        if (m.contains(ev.target)) return;
-        D.closeAllPop();
-        anchor.setAttribute('aria-expanded', 'false');
-        document.removeEventListener('mousedown', off, true);
-      }, true);
-    }, 0);
+    function outside(e) {
+      if (!box.hidden && !box.contains(e.target) && !trigger.contains(e.target)) close(false);
+    }
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden || e.key !== 'Escape') return;
+      e.preventDefault(); e.stopPropagation();
+      close(box.contains(document.activeElement));
+    }, true);
+    window.addEventListener('resize', function () { if (!box.hidden) close(false); });
   }
 
   /* Open: the documents kept here, newest first, and files from disk. */
@@ -19526,9 +19665,11 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
 
     /* New and Open never replace the document on the page: every document
        stays in the store, reachable from Open. */
-    $('#btnNew').onclick = function () { newMenu($('#btnNew')); };
+    $('#btnNew').onclick = function () { newMenu($('#btnFile')); };
     $('#btnPalette').onclick = function () { PT.palette.open(); };
-    $('#btnMore').onclick = function () { moreMenu($('#btnMore')); };
+    disclosure($('#btnFile'), $('#files'), false);
+    disclosure($('#groups'), $('#ptabs'), true);
+    $('#findTools').onclick = function () { $('#btnPalette').click(); };
     $('#btnSave').onclick = saveProject;
     $('#backupState').onclick = backupClick;
     B.onChange(backupChanged);
@@ -19612,7 +19753,7 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
         toast('That .zip could not be read: ' + (e && e.message ? e.message : 'damaged or unsupported') + '.');
       });
     }
-    function openProject() { docsMenu($('#btnOpen'), openFile); }
+    function openProject() { docsMenu($('#btnFile'), openFile); }
     $('#btnOpen').onclick = openProject;
 
     $$('.rtab').forEach(function (t) {
@@ -19707,7 +19848,7 @@ html.arrive .savebar { animation: arrive-text .4s ease .55s both; }
       /* never a dialog over the page at the start: it landed over the first
          words, and keys meant for the page went to it. A line about where
          the tips are; the formulas show their own (the hint under them) */
-      toast('New here? Type “/” for blocks and “$” for a formula — tips are under “? Shortcuts”.');
+      toast('New here? Type “/” for blocks and “$” for a formula — see File for shortcuts.');
     } else if (phone) {
       toast('PaperTeX is made for a computer with a keyboard — on a phone you can read and make small edits.');
     }

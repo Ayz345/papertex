@@ -13,219 +13,74 @@
 <meta property="og:title" content="PaperTeX — write the paper, not the code">
 <meta property="og:description" content="A free LaTeX editor in your browser: write on a page that looks like the PDF, and get clean, compilable LaTeX. No account, nothing uploaded.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#132c37">
 <link rel="icon" href="desktop/papertex.png">
 <link rel="stylesheet" href="css/fonts.css?v=20261110i">
 <link rel="stylesheet" href="css/paper.css?v=20261126a">
-<link rel="stylesheet" href="css/landing.css?v=20261128i">
+<link rel="stylesheet" href="css/flow.css">
 </head>
 <body>
 <a class="skip" href="app.html">Skip to the editor</a>
+<main id="m">
+  <svg id="world" aria-hidden="true"><defs><pattern id="grid" patternUnits="userSpaceOnUse"><path id="gp" fill="none" stroke="oklch(.55 .085 150 / .20)"/></pattern></defs><g id="fields"></g></svg>
+  <div id="wall" aria-hidden="true"></div>
+  <div id="ghosts" aria-hidden="true"></div>
+  <div id="letters" aria-hidden="true"></div>
+  <a class="brand" href="#">PaperTeX</a>
+  <h1 id="h1" aria-label="Write the paper, not the code.">Write the paper,<br>not the code.</h1>
+  <div class="t" id="t1"><p>Edit the page. PaperTeX writes the LaTeX for you. Free in your browser.</p><div class="acts"><a class="go" href="app.html">Open the editor</a></div></div>
 
-<main class="stage" data-v="open">
-  <div class="far-drift"><div class="far" id="far" aria-hidden="true"></div></div>
-  <div class="shade"></div><div class="grain"></div>
+  <div class="math" id="rest"></div><div class="math" id="hi"></div><div class="math" id="lo"></div>
+  <div class="t" id="t2"><h2>Type int to get an integral.</h2><p>Names turn into symbols with boxes to fill. Tab takes you to the next box.</p></div>
 
-  <p class="stock" aria-hidden="true">TEX LIVE 2025 · A4 · 11PT</p>
-  <span class="tick" aria-hidden="true" style="left:25%;top:2.6%">+</span><span class="tick" aria-hidden="true" style="left:75%;top:2.6%">+</span>
-  <span class="tick" aria-hidden="true" style="left:2%;top:26%">+</span><span class="tick" aria-hidden="true" style="right:1.3%;top:26%">+</span>
-  <span class="tick" aria-hidden="true" style="left:2%;top:74%">+</span><span class="tick" aria-hidden="true" style="right:1.3%;top:74%">+</span>
-  <span class="tick" aria-hidden="true" style="left:25%;bottom:3%">+</span><span class="tick" aria-hidden="true" style="left:75%;bottom:3%">+</span>
-  <a class="brand" href="./" aria-label="PaperTeX home">PaperTeX</a>
+  <div class="t" id="t3"><h2>See what<br>you wrote.</h2><p>Drag the limit to recalculate the shaded area.</p></div>
+  <div class="math tag" id="v3"></div>
 
-  <!-- ============================================================ the opening -->
-  <section class="open" id="open" aria-label="PaperTeX">
-    <div class="lead">
-      <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
-      <h1>Write the<br>paper, not<br>the code <i>/</i></h1>
-      <p><b>PAPERTEX</b> is a LaTeX editor with no LaTeX in&nbsp;it. You edit the page and it writes the source.</p>
-      <a class="go" id="go" href="app.html">Open the editor →</a>
-    </div>
-    <div class="invite">
-      <svg viewBox="0 0 300 440" id="invite">
-        <path class="arc" id="arc" d="M70 40C307 40 307 400 70 400"/>
-        <circle class="endfill" cx="70" cy="400" r="34"/>
-        <circle class="end" cx="70" cy="400" r="34"/><circle class="enddot" cx="70" cy="400" r="4"/>
-        <g class="handle" id="handle" tabindex="0" role="button" aria-label="See what it does: open the map" transform="translate(70 40)">
-          <circle class="hit" r="52"/><circle class="teeth" r="44"/><circle class="ring" r="34"/><circle class="glow" r="11"/><circle class="core" r="4"/>
-        </g>
-      </svg>
-    </div>
-    <p class="say" aria-hidden="true">drag to see<br>what it does_</p>
-  </section>
+  <div class="t" id="t4"><h2>Pull the curve.</h2><p>Drag the wave to change its frequency and decay. Watch the equation follow.</p></div>
+  <div class="math tag" id="v4"></div>
 
-  <!-- ============================================== the map and its five ways -->
-  <div class="world" id="world">
+  <canvas id="cells" aria-hidden="true"></canvas><div id="sel" aria-hidden="true"></div>
+  <div class="t day" id="t5"><h2>Bring your<br>own numbers.</h2><p>Paste cells from Excel or Sheets. Drag a point to update the fitted curve and the LaTeX table.</p></div>
+  <div class="math day" id="v5"></div>
+  <table class="day" id="table"><thead><tr><th><i>t</i> (min)</th><th><i>T</i> (°C)</th></tr></thead><tbody><tr><td>0</td><td class="v"></td></tr><tr><td>2</td><td class="v"></td></tr><tr><td>4</td><td class="v"></td></tr><tr><td>6</td><td class="v"></td></tr><tr><td>8</td><td class="v"></td></tr><tr><td>10</td><td class="v"></td></tr></tbody></table>
+  <div id="nums" class="day" aria-hidden="true"></div>
 
-    <section class="room hub" data-r="hub" aria-label="The map">
-      <div class="props" id="props" aria-hidden="true"></div>
-      <svg class="rays" id="rays" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
-      <div class="hub__mid">
-        <p class="hub__idx" aria-hidden="true">THE MAP · 5 WAYS</p>
-        <h2>Pick a<br>direction <i>/</i></h2>
-        <p>Four of them play a short demo. The fifth opens the editor.</p>
-      </div>
-      <button class="dir" type="button" data-to="eq" data-a="72"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>072°</small>Equations</span></button>
-      <button class="dir" type="button" data-to="ch" data-a="144"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>144°</small>Charts</span></button>
-      <button class="dir" type="button" data-to="da" data-a="216"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>216°</small>Data</span></button>
-      <button class="dir" type="button" data-to="pdf" data-a="288"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>288°</small>The PDF</span></button>
-      <a class="dir dir--go" href="app.html" data-to="go" data-a="0"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span><small>000°</small>Start writing</span></a>
-    </section>
-
-    <section class="room" data-r="eq" data-a="72" aria-label="Equations">
-      <div class="lead c-tr">
-        <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
-        <h2>Type its name <i>/</i></h2>
-        <p><b>INT, SUM, SQRT.</b> Type the word and the symbol appears, with boxes to fill.</p>
-        <ul class="facts">
-          <li><kbd>alpha</kbd> for α, <kbd>x1</kbd> for x₁, <kbd>-&gt;</kbd> for →</li>
-          <li><kbd>Tab</kbd> or <kbd>Enter</kbd> moves to the next box</li>
-          <li>Equations number themselves, references to them follow</li>
-        </ul>
-      </div>
-      <article class="sheet" aria-label="A page with an integral and a matrix">
-        <h3>1&emsp;Introduction</h3>
-        <!-- the maths is LaTeX, typeset by the editor's engine (js/landing-tex.js) -->
-        <p>For a quantity <span data-tex="x">x</span> with mean <span data-tex="\langle x\rangle">⟨x⟩</span>, the variance is <span data-tex="\sigma^2 = \langle x^2\rangle - \langle x\rangle^2" aria-label="sigma squared equals the mean of x squared minus the mean of x, squared">σ² = ⟨x²⟩ − ⟨x⟩²</span>. The integral of a Gaussian over the whole real line has a closed form,</p>
-        <div class="eqn"><span data-tex="\int_{-\infty}^{\infty} e^{-x^{2}}\,dx = \sqrt{\pi}" data-display data-build="4:2 5:*" aria-label="the integral from minus infinity to infinity of e to the minus x squared, d x, equals the square root of pi">∫ e^(−x²) dx = √π</span><span class="no">(1)</span></div>
-        <p>which we prove in Section&nbsp;2. For two quantities the variances and the covariance form a matrix,</p>
-        <div class="eqn" data-k="6"><span data-tex="\Sigma = \begin{pmatrix} \sigma_x^2 &amp; \rho\sigma_x\sigma_y \\ \rho\sigma_x\sigma_y &amp; \sigma_y^2 \end{pmatrix}" data-display aria-label="capital sigma equals the two by two matrix: sigma x squared, rho sigma x sigma y; rho sigma x sigma y, sigma y squared">Σ = (σx², ρσxσy; ρσxσy, σy²)</span><span class="no">(2)</span></div>
-        <button class="hot" type="button" style="left:80%;top:47%" aria-expanded="false" aria-label="Show the LaTeX for the integral"></button>
-        <pre class="code" style="left:8%;top:76%"><b>\begin</b>{equation}
-  <b>\int</b>_{-<b>\infty</b>}^{<b>\infty</b>} e^{-x^{2}}\,dx = <b>\sqrt</b>{<b>\pi</b>}
-  <b>\label</b>{eq:gauss}
-<b>\end</b>{equation}</pre>
-        <button class="hot" type="button" style="left:74%;top:66%" aria-expanded="false" aria-label="Show the LaTeX for the matrix"></button>
-        <pre class="code" style="left:14%;top:74%"><b>\Sigma</b> = <b>\begin</b>{pmatrix}
-  <b>\sigma</b>_x^2 &amp; <b>\rho\sigma</b>_x<b>\sigma</b>_y <b>\\</b>
-  <b>\rho\sigma</b>_x<b>\sigma</b>_y &amp; <b>\sigma</b>_y^2
-<b>\end</b>{pmatrix}</pre>
-        <div class="typed" aria-hidden="true"><span class="typed__label">you type</span><span class="typed__keys"></span></div>
-      </article>
-      <button class="back" type="button"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span>back_</span></button>
-    </section>
-
-    <section class="room room--flip" data-r="ch" data-a="144" aria-label="Charts">
-      <div class="lead c-bl">
-        <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
-        <h2>Type a function <i>/</i></h2>
-        <p><b>PLOTTED TWICE.</b> First on the page, then in the PDF by pgfplots.</p>
-        <ul class="facts">
-          <li>Write it the way you would on paper: <kbd>sin 2x</kbd>, <kbd>e^(-x/4)</kbd></li>
-          <li>Pie, histogram, polar, bars, 3D surface, log axes</li>
-          <li>Written out as pgfplots and TikZ, so the PDF matches the page</li>
-        </ul>
-      </div>
-      <article class="sheet sheet--chart" aria-label="A page with a plotted function and three smaller charts">
-        <div class="fx" aria-hidden="true"><span class="fx__y"><i>y</i> =</span><span class="fx__in"></span><span class="fx__caret"></span></div>
-        <svg class="plot" viewBox="0 0 520 200" role="img" aria-label="A damped wave inside its envelope">
-          <path class="grid" d="M30 30H500M30 170H500M147 14V186M265 14V186M382 14V186"/>
-          <path class="ax" d="M30 14V186M30 100H500"/>
-          <path class="cv2" id="env" d=""/><path class="cv" id="wave" d=""/>
-          <circle class="pen" id="pen" r="5" cx="30" cy="100"/>
-        </svg>
-        <p class="cap" data-k="2">Figure 1: <span data-tex="y = \sin 2x \cdot e^{-x/4}" aria-label="y equals sine 2 x times e to the minus x over 4">y = sin 2x · e^(−x/4)</span>, inside its envelope.</p>
-        <div class="minis">
-          <figure data-k="3"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="pie p1" r="15"/><circle class="pie p2" r="15"/><circle class="pie p3" r="15"/></svg><figcaption>Figure 2: a pie</figcaption></figure>
-          <figure data-k="4"><svg viewBox="0 0 100 80" aria-hidden="true"><path class="ax" d="M6 4V72H96"/><rect class="bar" x="12" y="52" width="12" height="20"/><rect class="bar" x="27" y="30" width="12" height="42"/><rect class="bar" x="42" y="12" width="12" height="60"/><rect class="bar" x="57" y="26" width="12" height="46"/><rect class="bar" x="72" y="48" width="12" height="24"/></svg><figcaption>Figure 3: a histogram</figcaption></figure>
-          <figure data-k="5"><svg viewBox="-50 -50 100 100" aria-hidden="true"><circle class="grid" r="36"/><circle class="grid" r="18"/><path class="cv rose" id="rose" d=""/></svg><figcaption>Figure 4: <span data-tex="r = \cos 3\theta" aria-label="r equals cosine 3 theta">r = cos 3θ</span></figcaption></figure>
-        </div>
-        <button class="hot" type="button" style="left:90%;top:20%" aria-expanded="false" aria-label="Show the LaTeX for the damped wave"></button>
-        <pre class="code" style="left:12%;top:75%"><b>\begin</b>{axis}[axis lines=middle, domain=0:12]
-  <b>\addplot</b>[thick] {sin(deg(2*x))*exp(-x/4)};
-  <b>\addplot</b>[dashed] {exp(-x/4)};
-  <b>\addplot</b>[dashed] {-exp(-x/4)};
-<b>\end</b>{axis}</pre>
-        <button class="hot" type="button" style="left:90%;top:72%" aria-expanded="false" aria-label="Show the LaTeX for the polar plot"></button>
-        <pre class="code" style="left:24%;top:40%"><b>\begin</b>{polaraxis}
-  <b>\addplot</b>[domain=0:180, samples=180] {cos(3*x)};
-<b>\end</b>{polaraxis}</pre>
-        <div class="typed" aria-hidden="true"><span class="typed__label">you type</span><span class="typed__keys"></span></div>
-      </article>
-      <button class="back" type="button"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span>back_</span></button>
-    </section>
-
-    <section class="room room--flip" data-r="da" data-a="216" aria-label="Data">
-      <div class="lead c-tl">
-        <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
-        <h2>Paste your data <i>/</i></h2>
-        <p><b>FROM EXCEL OR SHEETS.</b> Chart the table, then fit a model to it.</p>
-        <ul class="facts">
-          <li>Paste cells into a table, or import a CSV</li>
-          <li>Line, scatter or bar. Edit the table and the chart redraws.</li>
-          <li>Tune the model and watch the error change</li>
-        </ul>
-      </div>
-      <article class="sheet" aria-label="A page with a table, a chart and a fitted curve">
-        <h3>3&emsp;Measurements</h3>
-        <p>Water cooling in a room at 20&nbsp;°C, read every two minutes.</p>
-        <div class="two">
-          <table class="t"><thead><tr><th><span data-tex="t">t</span> (min)</th><th><span data-tex="T">T</span> (°C)</th></tr></thead><tbody><tr data-k="1"><td>0</td><td>80</td></tr><tr data-k="1"><td>2</td><td>67</td></tr><tr data-k="1"><td>4</td><td>57</td></tr><tr data-k="1"><td>6</td><td>48</td></tr><tr data-k="1"><td>8</td><td>43</td></tr><tr data-k="1"><td>10</td><td>37</td></tr></tbody></table>
-          <svg class="fitplot" viewBox="0 0 300 190" role="img" aria-label="The measured points and the fitted cooling curve"><path class="grid" d="M24 50H292M24 100H292M24 150H292"/><path class="ax" d="M24 8V172H292"/><path class="cv fit" id="fit" d=""/><g id="pts"></g></svg>
-        </div>
-        <p class="cap">Table 1 and Figure 5: cooling of water, with the fitted model.</p>
-        <div class="fitline" data-k="3"><span data-tex="T = 20 + 60e^{-t/\tau}" aria-label="T equals 20 plus 60 e to the minus t over tau">T = 20 + 60e^(−t/τ)</span><span><span data-tex="\tau =" aria-label="tau equals">τ =</span> <b class="n-tau">8</b> min</span><span>error <b class="n-rms">0.5</b> °C</span></div>
-        <button class="hot" type="button" style="left:92%;top:40%" aria-expanded="false" aria-label="Show the LaTeX for the fitted curve"></button>
-        <pre class="code" style="left:16%;top:81%"><b>\addplot</b>[only marks] <b>table</b> {cooling.dat};
-<b>\addplot</b>[domain=0:10] {20 + 60*exp(-x/8)};</pre>
-        <button class="hot" type="button" style="left:44%;top:34%" aria-expanded="false" aria-label="Show the LaTeX for the table"></button>
-        <pre class="code" style="left:8%;top:44%"><b>\begin</b>{tabular}{rr} <b>\toprule</b>
-  $t$ (min) &amp; $T$ (°C) <b>\\</b> <b>\midrule</b>
-  0 &amp; 80 <b>\\</b>  2 &amp; 67 <b>\\</b>  4 &amp; 57 <b>\\</b> …
-<b>\end</b>{tabular}</pre>
-      </article>
-      <button class="back" type="button"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span>back_</span></button>
-    </section>
-
-    <section class="room" data-r="pdf" data-a="288" aria-label="The PDF">
-      <div class="lead c-br">
-        <span class="slab" aria-hidden="true"></span><span class="brk" aria-hidden="true"></span>
-        <h2>Make the PDF <i>/</i></h2>
-        <p><b>REAL TEX LIVE.</b> It runs in your browser, so nothing is uploaded. Take the .tex to Overleaf, or bring a project back.</p>
-        <ul class="facts">
-          <li>TeX Live 2025, compiled to WebAssembly</li>
-          <li>Download the .tex or the PDF at any time</li>
-          <li>Open a .tex file or a whole Overleaf project</li>
-        </ul>
-      </div>
-      <article class="sheet sheet--pdf" aria-label="The compiled PDF">
-        <div class="pdfbar" aria-hidden="true"><span>main.pdf</span><span class="pdfstate">Running pdflatex…</span><i class="pdfprog"></i></div>
-        <div class="print" data-k="2"><h3>2&emsp;Proof</h3></div>
-        <div class="print" data-k="2"><p>Write <span data-tex="I">I</span> for the integral in (1). Squaring it gives a double integral over the plane, which polar coordinates make elementary:</p></div>
-        <div class="print" data-k="2"><div class="eqn"><span data-tex="I^2 = \int_0^{2\pi}\int_0^{\infty} e^{-r^2}\, r\,dr\,d\theta = \pi" data-display aria-label="I squared equals the integral from 0 to 2 pi of the integral from 0 to infinity of e to the minus r squared, r d r d theta, which equals pi">I² = ∫∫ e^(−r²) r dr dθ = π</span><span class="no">(3)</span></div></div>
-        <div class="print" data-k="2"><p>Hence <span data-tex="I = \sqrt{\pi}" aria-label="I equals the square root of pi">I = √π</span>, as claimed.<span class="qed" role="img" aria-label="end of proof"></span></p></div>
-        <div class="print" data-k="2"><h4>References</h4><p class="ref">[1]&ensp;A. Student, <i>Notes on the Gaussian integral</i>, 2026.</p></div>
-        <div class="print folio" data-k="2">2</div>
-        <button class="hot" type="button" style="left:84%;top:6%" aria-expanded="false" aria-label="Show how the PDF is made"></button>
-        <pre class="code" style="left:30%;top:13%">Running <b>pdflatex</b>, here in your browser…
-Output written on <b>main.pdf</b> (2 pages).</pre>
-      </article>
-      <button class="back" type="button"><svg class="node" viewBox="-75 -75 150 150" aria-hidden="true"></svg><span>back_</span></button>
-    </section>
+  <div class="t" id="t6"><h2>Then make<br>the real PDF.</h2><p>TeX Live runs inside your browser, so nothing is uploaded. Take the .tex to Overleaf whenever you like.</p><pre id="log" aria-hidden="true"></pre></div>
+  <div id="pages" class="day" aria-hidden="true">
+    <article class="page far"><h4>Write the paper, not the code</h4><p class="by">A. Student</p><h3>1&emsp;Introduction</h3><p>For a quantity <span data-tex="x"></span> with mean <span data-tex="\langle x\rangle"></span>, the variance is <span data-tex="\sigma^2 = \langle x^2\rangle - \langle x\rangle^2"></span>. The integral of a Gaussian over the whole real line has a closed form,</p><div class="d"><span data-tex="\int_{-\infty}^{\infty} e^{-x^{2}}\,dx = \sqrt{\pi}" data-display></span></div><p>which we prove in Section&nbsp;2.</p></article>
+    <article class="page far"><h3>4&emsp;A damped wave</h3><p>The displacement follows</p><div class="d"><span data-tex="y = \sin 2x \cdot e^{-x/4}" data-display></span></div><svg viewBox="0 0 200 90" id="pw"><path/></svg><p>Figure 1: the wave and its decay. The envelope falls to <span data-tex="1/e"></span> of its height after four seconds.</p></article>
+    <article class="page far"><h3>3&emsp;Measurements</h3><p>Water cooling in a room at 20&nbsp;°C was read every two minutes. Newton’s law gives</p><div class="d"><span data-tex="T = 20 + 60\,e^{-t/\tau}" data-display></span></div><p>and the fitted time constant is eight minutes.</p><svg viewBox="0 0 200 90"><path d="M6 4V84H196M6 12C50 48 100 66 194 74"/></svg><p>Figure 2: the readings and the fitted model.</p></article>
+    <article class="page far"><h3>References</h3><p>[1]&ensp;A. Student, <i>Notes on the Gaussian integral</i>, 2026.</p><p>[2]&ensp;I. Newton, <i>Scala graduum caloris</i>, 1701.</p><h3>A&emsp;Raw readings</h3><p>Each reading was taken with the same probe, two centimetres below the surface, after the water had been stirred once.</p><p>The room was held at 20&nbsp;°C throughout.</p></article>
+    <article class="page" id="front"><h3>2&emsp;Proof</h3><p>Write <span data-tex="I"></span> for the integral in (1). Squaring it gives a double integral over the plane, which polar coordinates make elementary:</p><div class="d"><span data-tex="I^2 = \int_0^{2\pi}\int_0^{\infty} e^{-r^2}\, r\,dr\,d\theta = \pi" data-display></span></div><p>Hence <span data-tex="I = \sqrt{\pi}"></span>, as claimed. The same argument gives the moments of the normal distribution used in Section&nbsp;3.</p><h3>2.1&emsp;Higher moments</h3><p>Differentiating under the integral sign gives</p><div class="d"><span data-tex="\int_{-\infty}^{\infty} x^2 e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}" data-display></span></div><p id="typeset" style="opacity:0">With <span data-tex="\langle x\rangle = 0"></span> the second moment is the variance, so <span data-tex="\sigma^2 = \tfrac{1}{2}"></span>. Every even moment follows by differentiating once more, and the odd ones vanish by symmetry.</p></article>
   </div>
 
-  <!-- the moving pieces between places (js/landing.js): the opening's ball
-       on its way to the map, and the arrowhead that flies from the way you
-       took and lands as the bracket of the place you reach -->
-  <div class="comet" id="comet" aria-hidden="true"></div>
-  <div class="darts" id="darts" aria-hidden="true"></div>
-  <!-- the page you will write on, on its way into the editor (js/landing.js toEditor) -->
-  <div class="handoff" id="handoff" aria-hidden="true"></div>
+  <a id="end" href="app.html">Start writing</a>
+  <div class="t day" id="t7"><p>An empty page, in your browser. No account, and nothing is uploaded.</p><a class="go" href="app.html">Open the editor</a></div>
+  <div class="day" id="starts"><p>Or start from one of these.</p>
+    <a href="app.html#new=article"><span class="mini" aria-hidden="true"><b class="ti">Title of the article</b><span class="by">Your Name</span><span class="ab">One paragraph: the question, what you did, what you found, and why it matters.</span><b>1&emsp;Introduction</b><span>Say what is already known and what is missing. An equation is numbered when you refer to it:</span><span class="d"><span data-tex="E = mc^2" data-display></span></span><b>2&emsp;Results</b><span class="rows"><i></i><i></i><i></i><i></i></span></span><strong>Article</strong></a>
+    <a href="app.html#new=homework"><span class="mini" aria-hidden="true"><b class="ti">Problem Set 1</b><span class="by">Your Name, course code</span><b>Problem 1</b><span>Evaluate the integral.</span><span class="d"><span data-tex="\int_0^1 x e^x\,dx" data-display></span></span><span><i>Solution.</i> Integrate by parts with <span data-tex="u=x"></span> and <span data-tex="dv=e^x\,dx"></span>.</span><b>Problem 2</b><span>Show that</span><span class="d"><span data-tex="\sum_{k=1}^n k=\frac{n(n+1)}{2}" data-display></span></span></span><strong>Homework</strong></a>
+    <a href="app.html#new=lab"><span class="mini" aria-hidden="true"><b class="ti">Lab Report: Measuring g with a Pendulum</b><span class="by">Lab report</span><b>1&emsp;Theory</b><span class="d"><span data-tex="T = 2\pi\sqrt{\frac{L}{g}}" data-display></span></span><b>2&emsp;Results</b><svg viewBox="0 0 200 96"><path d="M8 4V88H196"/><path class="r" d="M8 88C20 52 70 30 190 12"/><circle cx="46" cy="52" r="4"/><circle cx="86" cy="37" r="4"/><circle cx="126" cy="26" r="4"/><circle cx="166" cy="17" r="4"/></svg><span>Figure 1: period against length.</span></span><strong>Lab report</strong></a>
+    <a href="app.html#new=data"><span class="mini" aria-hidden="true"><b class="ti">How Fast Does Coffee Cool?</b><span class="by">Data report</span><svg viewBox="0 0 200 96"><path d="M8 4V88H196"/><path class="r" d="M8 10C50 58 110 74 194 80"/><path d="M8 10C70 20 130 28 194 33" stroke-dasharray="5 5"/><circle cx="36" cy="38" r="4"/><circle cx="72" cy="59" r="4"/><circle cx="112" cy="71" r="4"/><circle cx="156" cy="77" r="4"/></svg><span>Figure 1: a mug and a thermos, with the fitted model.</span><span class="rows"><i></i><i></i><i></i><i></i><i></i></span><span>Table 1: the readings.</span></span><strong>Data report</strong></a>
+    <a href="app.html#new=gallery"><span class="mini" aria-hidden="true"><b class="ti">Every Kind of Chart</b><svg viewBox="0 0 200 84"><path d="M6 4V78H92"/><path class="f" d="M14 78V50H26V78ZM32 78V30H44V78ZM50 78V14H62V78ZM68 78V40H80V78Z"/><path class="f" d="M150 42V8A34 34 0 0 1 182 54Z"/><circle class="o" cx="150" cy="42" r="34"/></svg><span>Figure 1: a histogram and a pie.</span><svg viewBox="0 0 200 96"><path class="r" id="rose2"/><path d="M6 48H92M49 5V91"/><path d="M110 88L150 66L194 80L154 94ZM110 88C124 40 138 30 150 22C164 34 180 60 194 80M150 22V66"/></svg><span>Figure 2: polar and 3D.</span></span><strong>Chart gallery</strong></a>
+    <a href="app.html#new=notes"><span class="mini" aria-hidden="true"><b class="ti">Lecture 1: Limits</b><span class="by">Lecture notes</span><span><b>Definition 1.</b> We write <span data-tex="\lim_{x\to a} f(x)=L"></span> if for every <span data-tex="\varepsilon>0"></span> there is a <span data-tex="\delta>0"></span> such that <span data-tex="0<|x-a|<\delta"></span> implies</span><span class="d"><span data-tex="|f(x)-L|<\varepsilon" data-display></span></span><span><b>Theorem 2.</b> A function has at most one limit at a point.</span><span><i>Proof.</i> Suppose both limits exist.</span><span class="q"></span></span><strong>Lecture notes</strong></a>
+  </div>
+  <div id="foot"><b class="math">PaperTeX</b><span><a href="about.html">About and privacy</a><a href="https://github.com/Ayz345/papertex">Source</a><a href="about.html#licence">MIT licence</a><a href="https://github.com/Ayz345/papertex/issues/new/choose" rel="noopener">Feedback</a></span></div>
 
-  <p class="legal">Made by Ayaz Büyükterzi · <a href="about.html#licence">MIT licence</a> · <a href="about.html">About and privacy</a> · <a href="https://github.com/Ayz345/papertex" rel="noopener">Source</a> · <a href="https://github.com/Ayz345/papertex/issues/new/choose" rel="noopener">Feedback</a></p>
-  <nav class="pager" id="pager" aria-label="Places"></nav>
-  <!-- sound on or off (js/sound.js); shown by the script where sound works -->
-  <button class="snd" id="snd" type="button" aria-pressed="true" hidden><span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>Sound</b></button>
+  <div id="enders" aria-hidden="true"></div>
+  <svg id="ink" aria-hidden="true"></svg>
+  <div class="fly" id="fly" aria-hidden="true"></div><div id="caret" aria-hidden="true"></div>
+  <button class="h" id="k3" data-say="drag me" aria-label="Limit of the integral"></button>
+  <button class="h" id="k4" data-say="drag me" aria-label="Frequency and decay of the wave"></button>
 </main>
-
-<script src="js/symbols.js?v=20261126a"></script>
-<script src="js/math.js?v=20261126a"></script>
-<script src="js/landing-tex.js?v=20261126a"></script>
-<script src="js/sanitize.js?v=20261110i"></script>
-<script src="js/store.js?v=20261110i"></script>
-<script src="js/templates.js?v=20261110i"></script>
-<script src="js/home.js?v=20261110i"></script>
-<script src="js/sound.js?v=20261128e"></script>
-<script src="js/landing.js?v=20261128k"></script>
-</body>
-</html>
+<a id="quick" href="app.html" hidden>Open the editor <span aria-hidden="true">&#8599;</span></a>
+<script src="js/symbols.js"></script>
+<script src="js/math.js"></script>
+<script src="js/landing-tex.js"></script>
+<script src="js/sanitize.js"></script>
+<script src="js/store.js"></script>
+<script src="js/home.js"></script>
+<script src="js/flow-utils.js"></script>
+<script src="js/flow-pace.js"></script>
+<script src="js/flow-symbols.js"></script>
+<script src="js/flow.js"></script>
+</body></html>

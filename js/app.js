@@ -805,6 +805,11 @@
     var tabs = $('#ptabs'), body = $('#pbody');
     tabs.textContent = ''; body.textContent = '';
     var groups = [{ name: 'Insert', blocks: true }].concat(PT.symbols.groups);
+    var lastGroup = 1, blocks = $('#blocks');
+    blocks.onmousedown = function (e) { e.preventDefault(); };
+    blocks.onclick = function () {
+      tabs.children[blocks.getAttribute('aria-expanded') === 'true' ? lastGroup : 0].click();
+    };
 
     /* search every group at once: "infinity", "union", "alpha", "≤" — the
        formula being written stays open while you type here */
@@ -815,7 +820,7 @@
       sbox.type = 'search';
       sbox.placeholder = 'Find a symbol…';
       sbox.setAttribute('aria-label', 'Find a symbol');
-      tabs.parentNode.insertBefore(sbox, tabs);
+      $('.pal').insertBefore(sbox, $('#symbol-tools'));
     }
     sbox.value = '';
     var symTarget = null;
@@ -861,11 +866,20 @@
       /* switching tabs leaves the caret in the formula or text it was in */
       t.onmousedown = function (e) { e.preventDefault(); };
       t.onclick = function () {
+        sbox.value = '';
+        found();
         $$('.ptab').forEach(function (x) { x.classList.remove('on'); });
         $$('.pgrid').forEach(function (x) { x.classList.remove('on'); });
         t.classList.add('on');
         $('#pg' + gi).classList.add('on');
+        if (gi) lastGroup = gi;
+        blocks.setAttribute('aria-expanded', String(!!g.blocks));
+        blocks.textContent = g.blocks ? 'Symbols' : '+ Insert';
+        blocks.title = g.blocks ? 'Return to symbols' : 'Insert a table, chart, equation or other block';
+        $('#groups span').textContent = g.blocks ? 'Choose symbols' : g.name;
+        body.scrollTop = 0;
       };
+      if (g.blocks) t.hidden = true;
       tabs.appendChild(t);
 
       var grid = h('div', 'pgrid' + (g.blocks ? ' blocks' : ''));
@@ -897,7 +911,7 @@
         });
       }
       body.appendChild(grid);
-      if (gi === 1) { t.classList.add('on'); grid.classList.add('on'); }
+      if (gi === 1) t.click();
     });
   }
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
@@ -1536,6 +1550,8 @@
        sideways to show it, with no scroll bar to come back by */
     if ($('.pal')) $('.pal').inert = body.classList.contains('nopal');
     if ($('.side')) $('.side').inert = body.classList.contains('nopanel');
+    $('#btnPal').setAttribute('aria-expanded', String(!body.classList.contains('nopal')));
+    $('#btnPanel').setAttribute('aria-expanded', String(!body.classList.contains('nopanel')));
     if (state.zoomManual || !state.editor) return;
     /* an open chart editor or a formula being written would be torn down
        by redrawing the page under it: refit once it is done */
@@ -2181,6 +2197,7 @@
     btnCopy: 'doc.copy', btnPal: 'view.palette', btnPanel: 'view.panel', btnHelp: 'view.help'
   };
   function showKeys() {
+    $('#commandKey').textContent = K.first('view.palette.cmd') || '';
     Object.keys(TITLED).forEach(function (bid) {
       var b = document.getElementById(bid);
       if (!b) return;
@@ -2295,50 +2312,50 @@
     }, 0);
   }
 
-  /* ⋯ on a phone: the toolbar buttons there is no room for, as a menu.
-     Each entry presses the real button, so it does exactly what that does. */
-  var MORE = [
-    ['btnPalette', '⌕', 'Commands', 'Search every command, block and symbol'],
-    ['btnHelp', '?', 'Shortcuts and tips', ''],
-    ['btnPrint', '⎙', 'Quick print', 'The page as it looks here — a quick copy'],
-    ['btnCopy', '⧉', 'Copy LaTeX', ''],
-    ['btnTex', '⤓', 'Download .tex', ''],
-    ['btnPal', '▤', 'Symbol palette', 'Show or hide'],
-    ['btnPanel', '▥', 'LaTeX panel', 'Show or hide']
-  ];
-  function moreMenu(anchor) {
-    D.closeAllPop();
-    var m = h('div', 'popmenu moremenu');
-    m.setAttribute('role', 'menu');
-    MORE.forEach(function (it) {
-      var src = $('#' + it[0]);
-      if (!src) return;
-      var b = h('button', 'popitem');
-      b.setAttribute('role', 'menuitem');
-      b.appendChild(h('span', 'popico', it[1]));
-      var tx = h('span', 'poptx');
-      tx.appendChild(h('span', 'popname', it[2]));
-      if (it[3]) tx.appendChild(h('span', 'popdesc', it[3]));
-      b.appendChild(tx);
-      b.onclick = function () { D.closeAllPop(); anchor.setAttribute('aria-expanded', 'false'); src.click(); };
-      m.appendChild(b);
+  // Disclosures use the original action buttons so keyboard and desktop
+  // commands still hit the same handlers. Keep the math caret on pointer use.
+  function disclosure(trigger, box, keepCaret) {
+    function close(restore) {
+      box.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restore) trigger.focus({ preventScroll: true });
+    }
+    function choices() {
+      return Array.from(box.querySelectorAll('button')).filter(function (b) { return b.offsetWidth && !b.disabled; });
+    }
+    if (keepCaret) trigger.onmousedown = function (e) { e.preventDefault(); };
+    trigger.onclick = function (e) {
+      if (!box.hidden) { close(false); return; }
+      D.closeAllPop();
+      box.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      var r = trigger.getBoundingClientRect();
+      if (!keepCaret) box.style.left = Math.max(8, Math.min(r.left, innerWidth - box.offsetWidth - 8)) + 'px';
+      box.style.maxHeight = Math.max(80, innerHeight - r.bottom - 18) + 'px';
+      if (!keepCaret || !e.detail) (box.querySelector('.on:not([hidden])') || choices()[0]).focus();
+    };
+    box.addEventListener('click', function (e) {
+      if (e.target.closest('button')) close(box.contains(document.activeElement));
+    }, true);
+    box.addEventListener('keydown', function (e) {
+      if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var items = choices(), i = items.indexOf(document.activeElement);
+      var next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (i + (e.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
     });
-    document.body.appendChild(m);
-    anchor.setAttribute('aria-expanded', 'true');
-    var r = anchor.getBoundingClientRect();
-    m.style.left = Math.max(8, Math.min(window.innerWidth - m.offsetWidth - 8, r.right - m.offsetWidth) + window.scrollX) + 'px';
-    m.style.top = (r.bottom + window.scrollY + 6) + 'px';
-    var first = m.querySelector('.popitem');
-    if (first) first.focus();
-    setTimeout(function () {
-      document.addEventListener('mousedown', function off(ev) {
-        if (!m.isConnected) { document.removeEventListener('mousedown', off, true); return; }
-        if (m.contains(ev.target)) return;
-        D.closeAllPop();
-        anchor.setAttribute('aria-expanded', 'false');
-        document.removeEventListener('mousedown', off, true);
-      }, true);
-    }, 0);
+    function outside(e) {
+      if (!box.hidden && !box.contains(e.target) && !trigger.contains(e.target)) close(false);
+    }
+    document.addEventListener('pointerdown', outside, true);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden || e.key !== 'Escape') return;
+      e.preventDefault(); e.stopPropagation();
+      close(box.contains(document.activeElement));
+    }, true);
+    window.addEventListener('resize', function () { if (!box.hidden) close(false); });
   }
 
   /* Open: the documents kept here, newest first, and files from disk. */
@@ -2567,9 +2584,11 @@
 
     /* New and Open never replace the document on the page: every document
        stays in the store, reachable from Open. */
-    $('#btnNew').onclick = function () { newMenu($('#btnNew')); };
+    $('#btnNew').onclick = function () { newMenu($('#btnFile')); };
     $('#btnPalette').onclick = function () { PT.palette.open(); };
-    $('#btnMore').onclick = function () { moreMenu($('#btnMore')); };
+    disclosure($('#btnFile'), $('#files'), false);
+    disclosure($('#groups'), $('#ptabs'), true);
+    $('#findTools').onclick = function () { $('#btnPalette').click(); };
     $('#btnSave').onclick = saveProject;
     $('#backupState').onclick = backupClick;
     B.onChange(backupChanged);
@@ -2653,7 +2672,7 @@
         toast('That .zip could not be read: ' + (e && e.message ? e.message : 'damaged or unsupported') + '.');
       });
     }
-    function openProject() { docsMenu($('#btnOpen'), openFile); }
+    function openProject() { docsMenu($('#btnFile'), openFile); }
     $('#btnOpen').onclick = openProject;
 
     $$('.rtab').forEach(function (t) {
@@ -2748,7 +2767,7 @@
       /* never a dialog over the page at the start: it landed over the first
          words, and keys meant for the page went to it. A line about where
          the tips are; the formulas show their own (the hint under them) */
-      toast('New here? Type “/” for blocks and “$” for a formula — tips are under “? Shortcuts”.');
+      toast('New here? Type “/” for blocks and “$” for a formula — see File for shortcuts.');
     } else if (phone) {
       toast('PaperTeX is made for a computer with a keyboard — on a phone you can read and make small edits.');
     }

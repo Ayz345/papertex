@@ -26,7 +26,7 @@
 <meta property="og:title" content="PaperTeX — write on the page, get the LaTeX">
 <meta property="og:description" content="A free LaTeX editor in your browser: write on a page that looks like the PDF, and get clean, compilable LaTeX. No account, nothing uploaded.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#faf8f0">
 <link rel="icon" href="desktop/papertex.png">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/app.css">
@@ -37,42 +37,58 @@
 <body>
 
 <header class="top">
-  <a class="brand" href="./" title="PaperTeX home — templates, about, privacy"><img src="desktop/papertex.png" alt="" width="26" height="26"><b>PaperTeX</b><i>write on the paper</i></a>
+  <a class="brand" aria-label="PaperTeX home" href="./" title="PaperTeX home — templates, about, privacy"><svg aria-hidden="true" viewBox="0 0 36 32" width="34" height="32">
+    <path d="M2 24C11 26 13 2 23 5S16 29 12 26C8 23 26 10 34 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="23" cy="5" r="3.6" fill="#c6542b" stroke="#faf8f0" stroke-width="1.2"/>
+  </svg><b>PaperTeX</b></a>
   <span class="savestate" id="saveState" role="status" aria-live="polite"></span>
   <!-- the lasting copy (js/backup.js): shown only while a backup is turned on -->
   <button class="backupstate" id="backupState" hidden></button>
 
-  <button class="tb" id="btnNew" title="New document"><span class="k">🗎</span>New</button>
-  <button class="tb" id="btnOpen" title="Open a saved PaperTeX project">Open</button>
-  <button class="tb" id="btnSave" title="Save the project so you can keep editing later">Save</button>
-
+  <button class="tb" id="btnFile" aria-expanded="false" aria-controls="files">File <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
   <span class="tsep"></span>
-  <button class="tb" id="btnUndo" title="Undo (Ctrl+Z)"><span class="k">↶</span></button>
-  <button class="tb" id="btnRedo" title="Redo (Ctrl+Shift+Z)"><span class="k">↷</span></button>
-
-  <span class="tsep"></span>
-  <button class="tb" id="btnPal" title="Show or hide the symbol palette"><span class="k">▤</span></button>
-  <button class="tb" id="btnPanel" title="Show or hide the LaTeX panel"><span class="k">▥</span></button>
-
+  <button class="tb" id="btnUndo" aria-label="Undo" title="Undo (Ctrl+Z)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 4 2 9l5 5M3 9h9a5 5 0 0 1 5 5v2"/></svg></button>
+  <button class="tb" id="btnRedo" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M13 4l5 5-5 5M17 9H8a5 5 0 0 0-5 5v2"/></svg></button>
   <span class="spacer"></span>
-  <button class="tb ghost" id="btnPalette" title="Search every command, block and symbol">⌕ Commands</button>
-  <button class="tb ghost" id="btnHelp" title="Keyboard shortcuts and tips">? Shortcuts</button>
-  <button class="tb ghost" id="btnPrint" title="Print the page as it looks here — a quick copy. Make PDF makes the real typeset PDF.">Quick print</button>
-  <button class="tb ghost" id="btnCopy" title="Copy the generated LaTeX">Copy LaTeX</button>
-  <button class="tb ghost" id="btnTex" title="Download the .tex file (Ctrl+S)">Download .tex</button>
-  <!-- on a phone the buttons above fold into this menu (css/app.css shows it) -->
-  <button class="tb ghost tb-more" id="btnMore" title="More: commands, print, copy, export, panels" aria-haspopup="menu" aria-expanded="false">⋯</button>
-  <button class="tb primary" id="btnCompile" title="Typeset the document with LaTeX into the finished PDF, here in your browser">Make PDF</button>
+  <button class="tb ghost" id="btnPalette" aria-label="Commands" title="Search every command, block and symbol"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0ZM13 13l4.5 4.5"/></svg><span>Commands</span><kbd aria-hidden="true" id="commandKey"></kbd></button>
+  <span class="spacer"></span>
+  <button class="tb" id="btnPal" aria-label="Symbols" aria-controls="symbols" title="Show or hide the symbol palette"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 3h16v14H2zM8 3v14M5 6v8"/></svg><span>Symbols</span></button>
+  <button class="tb" id="btnPanel" aria-label="LaTeX" aria-controls="source" title="Show or hide the LaTeX panel"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 3h16v14H2zM12 3v14M15 6v8"/></svg><span>LaTeX</span></button>
+  <button class="tb primary" id="btnCompile" title="Typeset the document with LaTeX into the finished PDF, here in your browser"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2h8l4 4v12H4zM12 2v5h4M7 11h6M7 14h4"/></svg>Make PDF</button>
 </header>
+<div id="files" class="tool-sheet" hidden role="group" aria-label="File and tools">
+  <button class="file-action" id="btnNew" aria-label="New document" title="New document"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 3v14M3 10h14"/></svg>New document</button>
+  <button class="file-action" id="btnOpen" title="Open a saved PaperTeX project"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 15V4h6l2 2h7v3M2 16l2-7h14l-2 7z"/></svg>Open project</button>
+  <button class="file-action" id="btnSave" title="Save the project so you can keep editing later"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 3h11l3 3v11H3zM6 3v5h7V3M6 17v-6h8v6"/></svg>Save project</button>
+  <hr>
+  <button class="file-action" id="btnCopy" title="Copy the generated LaTeX"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M7 7h10v10H7zM4 13H3V3h10v1"/></svg>Copy LaTeX</button>
+  <button class="file-action" id="btnTex" title="Download the .tex file (Ctrl+S)"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Download .tex</button>
+  <button class="file-action" id="btnPrint" title="Print the page as it looks here — a quick copy. Make PDF makes the real typeset PDF."><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 6V2h10v4M5 14H2V6h16v8h-3M5 11h10v7H5z"/></svg>Quick print</button>
+  <hr>
+  <button class="file-action" id="findTools"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M14 8.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0ZM13 13l4.5 4.5"/></svg>Commands</button>
+  <button class="file-action" id="btnHelp" title="Keyboard shortcuts and tips"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1 4h18v12H1zM5 8h.1M8 8h.1M11 8h.1M14 8h.1M6 12h8"/></svg>Shortcuts and tips</button>
+</div>
 <!-- saving problems, backup reminders: shown by app.js, never silently -->
 <div class="savebar" id="savebar" role="alert"></div>
 
 <div class="wrap">
 
   <!-- symbol + block palette -->
-  <aside class="pal">
-    <div class="ptabs" id="ptabs"></div>
+  <aside id="symbols" class="pal" aria-label="Symbols and blocks">
+    <div class="pal-title">Toolbox<button id="blocks" aria-controls="pg0" aria-expanded="false" title="Insert a table, chart, equation or other block">+ Insert</button></div>
+    <div id="symbol-tools">
+      <button id="groups" aria-expanded="false" aria-controls="ptabs"><span></span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 8l5 5 5-5"/></svg></button>
+      <div class="ptabs tool-sheet" id="ptabs" hidden></div>
+    </div>
     <div class="pbody" id="pbody"></div>
+    <svg class="tide" viewBox="0 0 240 132" aria-hidden="true" preserveAspectRatio="none">
+      <path fill="#c5ddc3" d="M0 41 Q60 96 120 54 T240 33V132H0Z"/>
+      <path fill="#93c4af" d="M0 74 C72 128 130 6 240 74V132H0Z"/>
+      <path fill="#4c9b91" d="M0 60 C95 27 130 150 240 73V132H0Z"/>
+      <path fill="#256e70" d="M0 91 Q50 127 120 92T240 103V132H0Z"/>
+      <path fill="none" stroke="#b94b28" stroke-width="2" d="M0 42 C80 141 122 -44 240 62"/>
+      <circle cx="80" cy="63.9" r="4" fill="#f8f6e9" stroke="#b94b28" stroke-width="2"/>
+    </svg>
   </aside>
 
   <!-- the paper -->
@@ -82,7 +98,7 @@
   </main>
 
   <!-- LaTeX / outline / settings -->
-  <aside class="side">
+  <aside id="source" class="side" aria-label="Source and document settings">
     <div class="rtabs">
       <button class="rtab on" data-pane="pane-tex">LaTeX</button>
       <button class="rtab" data-pane="pane-outline">Outline</button>
